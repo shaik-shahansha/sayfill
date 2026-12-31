@@ -37,10 +37,12 @@ Open `http://localhost:8080` for the homepage and `http://localhost:8080/demo.ht
 
 ## Host the demo
 
-The site is live on GitHub Pages at https://shaik-shahansha.github.io/sayfill/ and deploys automatically from `main` through `.github/workflows/pages.yml`.
+The site is live at **https://sayfill.com/** (Hostinger) with a direct GitHub Pages mirror at **https://shaik-shahansha.github.io/sayfill/**.
 
-- **Custom domain:** point `sayfill.com` DNS to GitHub Pages (GitHub Pages apex `A` records plus `www` CNAME to `shaik-shahansha.github.io`), then set **Settings → Pages → Custom domain** to `sayfill.com` and enable **Enforce HTTPS**. The included `CNAME` file matches that domain.
-- **Hostinger** (fallback): upload the site files and `dist/` directory into an HTTPS `public_html` or subdirectory.
+- **SEO:** canonical, Open Graph, `robots.txt` and `sitemap.xml` all point to `https://sayfill.com/`; search engines treat Hostinger as canonical and the GitHub Pages copy as the mirror.
+- **Do not set a custom domain in GitHub Pages settings.** That would make `github.io/sayfill` redirect to `sayfill.com`; keeping the custom domain empty lets corporate networks that block `sayfill.com` use the GitHub Pages copy.
+- **Hostinger:** upload the static files to `public_html`, enable HTTPS, and redirect `www.sayfill.com` to `sayfill.com`.
+- **Fallback script for restricted networks:** `https://shaik-shahansha.github.io/sayfill/dist/sayfill.js`.
 
 ## Install the widget on another website
 
@@ -99,4 +101,4 @@ npm pack --dry-run
 
 ## Release status
 
-**v0.1.0 beta**: website, browser engine, optional offline TinyASR engine and the unpacked Chrome extension are public on [GitHub](https://github.com/shaik-shahansha/sayfill), with a live GitHub Pages preview at [shaik-shahansha.github.io/sayfill](https://shaik-shahansha.github.io/sayfill/). Not yet published to npm, a public CDN or the Chrome Web Store; connect `sayfill.com` as the Pages custom domain using the steps above.
+**v0.1.0 beta**: live at [sayfill.com](https://sayfill.com/) (Hostinger) with a direct GitHub Pages mirror at [shaik-shahansha.github.io/sayfill](https://shaik-shahansha.github.io/sayfill/); source is public on [GitHub](https://github.com/shaik-shahansha/sayfill). Not yet published to npm, a public CDN or the Chrome Web Store.
