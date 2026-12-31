@@ -76,7 +76,7 @@ The same settings are available as `Sayfill.init({ fillMode, engine, languages, 
 
 ## Chrome extension
 
-The Manifest V3 extension in `extension/` adds Sayfill to every text field on every website with no site changes. The popup controls enabled/disabled, engine (browser or TinyASR offline), fill mode, language picker visibility, the multi-select list of languages shown in the picker and a default language saved across all websites.
+The Manifest V3 extension in `extension/` adds Sayfill to every text field on every website with no site changes. The popup controls enabled/disabled, per-site pause/resume, engine (browser or TinyASR offline), fill mode, language picker visibility, the multi-select list of languages shown in the picker and a default language saved across all websites.
 
 - **Try it:** open `chrome://extensions`, enable Developer mode, click **Load unpacked**, and select the `extension/` folder.
 - **Sync the widget:** run `npm run sync:extension` after editing `dist/sayfill.js` (tests verify `extension/sayfill.js` matches).

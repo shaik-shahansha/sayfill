@@ -10,6 +10,10 @@
   <header><i>S</i><div><strong>Sayfill</strong><small>Say it. It fills.</small></div></header>
   <main>
     <label class="toggle"><input type="checkbox" id="enabled" checked><span>Enable Sayfill on all websites</span></label>
+    <div id="siteBox" class="site-box" hidden>
+      <div class="site-head"><strong>This site</strong><span id="siteName"></span></div>
+      <label class="toggle"><input type="checkbox" id="pauseSite"><span>Pause Sayfill on this site</span></label>
+    </div>
     <label>Speech engine<select id="engine"><option value="browser">Browser Web Speech API (default)</option><option value="tinyasr">TinyASR offline (downloads model on first use)</option></select></label>
     <label>Fill mode<select id="fillMode"><option value="field">One field at a time</option><option value="guided">Guided: next field after a pause</option><option value="labels">One sentence: "name Asha city Pune"</option></select></label>
     <label class="toggle"><input type="checkbox" id="showLanguagePicker" checked><span>Show language picker on the page</span></label>

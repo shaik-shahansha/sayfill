@@ -10,6 +10,10 @@ label.toggle { display: flex; align-items: center; gap: 9px; font-weight: 700; }
 select, input[type="search"] { width: 100%; padding: 8px 10px; border: 1px solid #cddfd1; border-radius: 9px; background: #fff; color: #153e35; font: inherit; }
 input[type="search"] { font-weight: 400; font-size: 12px; }
 input[type="checkbox"] { width: 16px; height: 16px; accent-color: #086c55; }
+.site-box { display: grid; gap: 8px; padding: 10px; border: 1px solid #dce7df; border-radius: 10px; background: #fff; }
+.site-box[hidden] { display: none; }
+.site-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
+.site-head span { color: #63786f; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
 .lang-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; margin-top: 2px; }
 .lang-head span { color: #63786f; font-size: 11px; font-weight: 600; }
 .lang-tools { display: flex; gap: 6px; }

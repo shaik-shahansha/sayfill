@@ -1,11 +1,23 @@
 (function () {
   'use strict';
-  var DEFAULTS = { enabled: true, engine: 'browser', fillMode: 'field', showLanguagePicker: true, languages: null, language: '' };
+  var DEFAULTS = { enabled: true, engine: 'browser', fillMode: 'field', showLanguagePicker: true, languages: null, language: '', pausedSites: [] };
+
+  function siteOf(url) {
+    try {
+      var u = new URL(url);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return u.hostname.replace(/^www\./i, '').toLowerCase();
+    } catch (e) {
+      return '';
+    }
+  }
 
   function apply(settings) {
     if (!window.Sayfill) return;
     var s = Object.assign({}, DEFAULTS, settings || {});
-    if (!s.enabled) {
+    var site = siteOf(location.href);
+    var paused = site && Array.isArray(s.pausedSites) && s.pausedSites.indexOf(site) !== -1;
+    if (!s.enabled || paused) {
       window.Sayfill.destroy();
       return;
     }
