@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Sayfill — Voice form filling for every website",
+  "short_name": "Sayfill",
+  "version": "0.1.0",
+  "description": "Say it. It fills. Adds multilingual voice input to any form on any website. Browser Web Speech API by default, with optional offline TinyASR.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Sayfill",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "tinyasr/web/tinyasr.wasm",
+        "tinyasr/models/silero_vad.onnx.gz",
+        "tinyasr/models/tinypar.tpar.gz"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-pre.js", "sayfill.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

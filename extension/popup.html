@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sayfill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><i>S</i><div><strong>Sayfill</strong><small>Say it. It fills.</small></div></header>
+  <main>
+    <label class="toggle"><input type="checkbox" id="enabled" checked><span>Enable Sayfill on all websites</span></label>
+    <label>Speech engine<select id="engine"><option value="browser">Browser Web Speech API (default)</option><option value="tinyasr">TinyASR offline (downloads model on first use)</option></select></label>
+    <label>Fill mode<select id="fillMode"><option value="field">One field at a time</option><option value="guided">Guided: next field after a pause</option><option value="labels">One sentence: "name Asha city Pune"</option></select></label>
+    <label class="toggle"><input type="checkbox" id="showLanguagePicker" checked><span>Show language picker on the page</span></label>
+    <div class="lang-head"><strong>Languages in the picker</strong><span id="langCount"></span></div>
+    <div class="lang-tools"><input type="search" id="langSearch" placeholder="Search languages…"><button type="button" id="langAll" class="mini">All</button><button type="button" id="langNone" class="mini">None</button></div>
+    <div id="langList" class="lang-list" role="group" aria-label="Default languages"></div>
+    <label>Default language<select id="language"><option value="">Auto (browser language)</option></select></label>
+    <p id="status" class="status" role="status">Active on every page.</p>
+    <p class="note">Pick the languages you use. They are saved for every website; the microphone picker only shows them. The offline engine downloads its language model on first use and caches it per website.</p>
+  </main>
+  <footer><a href="https://sayfill.com/docs.html#extension" target="_blank" rel="noopener">Documentation ↗</a><span>v0.1.0</span></footer>
+  <script src="popup-pre.js"></script>
+  <script src="sayfill.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

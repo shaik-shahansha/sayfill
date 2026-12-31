@@ -1,0 +1,25 @@
+# Dependencies and package artifacts
+node_modules/
+*.tgz
+*.zip
+sayfill-extension-*.zip
+
+# Local preview and temporary test files
+.tmp-*/
+*.log
+coverage/
+
+# Maintainer-only release guide (kept locally, not published)
+docs/RELEASE.md
+
+# Environment files
+.env
+.env.*
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,6 @@
+Sayfill's own code is licensed under the MIT License.
+
+This extension bundles the TinyASR WebAssembly runtime, Silero VAD and punctuation model
+from https://github.com/dkaraush/tinyasr (Apache License 2.0). The license text is in
+third_party/tinyasr-LICENSE.txt. TinyASR language models are downloaded as data at runtime
+and are published by Telegram Messenger at https://huggingface.co/TelegramMessenger/TinyASR.
