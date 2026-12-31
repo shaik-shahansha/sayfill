@@ -13,7 +13,7 @@ A free, open-source embeddable widget plus a complete product website, live demo
 - `docs.html` — installation and API documentation
 - `roadmap.html` — honest delivery status and CDN release checklist
 - `dist/sayfill.js` — distributable standalone widget
-- `package.json` — provisional npm package metadata
+- `package.json` — published npm package metadata (`sayfill@0.1.0`)
 - `tests/` — automated package smoke tests
 - `.github/workflows/ci.yml` — GitHub Actions CI template
 - `.github/workflows/pages.yml` — GitHub Pages deployment for the demo site
@@ -46,14 +46,18 @@ The site is live at **https://sayfill.com/** (Hostinger) with a direct GitHub Pa
 
 ## Install the widget on another website
 
+Published on npm as [`sayfill@0.1.0`](https://www.npmjs.com/package/sayfill). Use the version-pinned jsDelivr CDN:
+
 ```html
-<script src="https://sayfill.com/dist/sayfill.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/sayfill@0.1.0/dist/sayfill.js"
+  integrity="sha384-WCeFGANK/3PmQ++v25I3wJLLX571rk/2+H1xIe9lDCu31LaOSvgHD+kX0YprfhyW"
+  crossorigin="anonymous" defer></script>
 ```
 
-After publishing to npm, use the version-pinned CDN:
+Or load the same file directly from sayfill.com:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/sayfill@0.1.0/dist/sayfill.js" defer></script>
+<script src="https://sayfill.com/dist/sayfill.js" defer></script>
 ```
 
 The default plugin auto-initializes. Choose a fill mode, engine and languages on the same tag:
@@ -86,7 +90,7 @@ The Manifest V3 extension in `extension/` adds Sayfill to every text field on ev
 
 ## Honest limitations
 
-The default browser Web Speech API depends on the browser and may use vendor cloud processing; support and language coverage vary, and some browsers have no recognition. The optional TinyASR engine is on-device after its runtime and language model download, but models are around 30–38 MB per language, require WebAssembly and `DecompressionStream`, and accuracy is smaller-model accuracy; users should review important fields. No npm package or CDN release has been published yet. Live microphone/browser QA and production security review are still needed.
+The default browser Web Speech API depends on the browser and may use vendor cloud processing; support and language coverage vary, and some browsers have no recognition. The optional TinyASR engine is on-device after its runtime and language model download, but models are around 30–38 MB per language, require WebAssembly and `DecompressionStream`, and accuracy is smaller-model accuracy; users should review important fields. The Chrome extension is not yet on the Chrome Web Store. Live microphone/browser QA and production security review are still needed.
 
 TinyASR is [Apache-2.0](https://github.com/dkaraush/tinyasr) code and models by Telegram Messenger. Sayfill's MIT license covers only its original code; the TinyASR runtime and models are downloaded from upstream on demand and are not bundled in the npm package. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
@@ -101,4 +105,4 @@ npm pack --dry-run
 
 ## Release status
 
-**v0.1.0 beta**: live at [sayfill.com](https://sayfill.com/) (Hostinger) with a direct GitHub Pages mirror at [shaik-shahansha.github.io/sayfill](https://shaik-shahansha.github.io/sayfill/); source is public on [GitHub](https://github.com/shaik-shahansha/sayfill). Not yet published to npm, a public CDN or the Chrome Web Store.
+**v0.1.0 beta**: live at [sayfill.com](https://sayfill.com/) (Hostinger) with a direct GitHub Pages mirror at [shaik-shahansha.github.io/sayfill](https://shaik-shahansha.github.io/sayfill/); published on npm as [`sayfill@0.1.0`](https://www.npmjs.com/package/sayfill); source is public on [GitHub](https://github.com/shaik-shahansha/sayfill). Chrome Web Store publishing is still pending.
