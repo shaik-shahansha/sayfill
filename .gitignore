@@ -11,8 +11,9 @@ sayfill-extension-*.zip
 *.log
 coverage/
 
-# Maintainer-only release guide (kept locally, not published)
+# Maintainer-only release guide and store assets (kept locally, not published)
 docs/RELEASE.md
+store-assets/
 
 # Environment files
 .env
