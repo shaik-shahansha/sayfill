@@ -37,10 +37,10 @@ Open `http://localhost:8080` for the homepage and `http://localhost:8080/demo.ht
 
 ## Host the demo
 
-- **GitHub Pages** (recommended): push to `main`, set **Settings → Pages → Source: GitHub Actions**, and connect `sayfill.com` as the custom domain. The included `CNAME` file and relative paths keep the site working on the apex domain.
-- **Hostinger** (fallback): upload the site files and `dist/` directory into an HTTPS `public_html` or subdirectory.
+The site is live on GitHub Pages at https://shaik-shahansha.github.io/sayfill/ and deploys automatically from `main` through `.github/workflows/pages.yml`.
 
-The included `CNAME` file points GitHub Pages at `sayfill.com`.
+- **Custom domain:** point `sayfill.com` DNS to GitHub Pages (GitHub Pages apex `A` records plus `www` CNAME to `shaik-shahansha.github.io`), then set **Settings → Pages → Custom domain** to `sayfill.com` and enable **Enforce HTTPS**. The included `CNAME` file matches that domain.
+- **Hostinger** (fallback): upload the site files and `dist/` directory into an HTTPS `public_html` or subdirectory.
 
 ## Install the widget on another website
 
@@ -99,4 +99,4 @@ npm pack --dry-run
 
 ## Release status
 
-**v0.1.0 beta**: website, browser engine, optional offline TinyASR engine and the unpacked Chrome extension are packaged for publication on [sayfill.com](https://sayfill.com); not yet published to npm, GitHub, a public CDN or the Chrome Web Store.
+**v0.1.0 beta**: website, browser engine, optional offline TinyASR engine and the unpacked Chrome extension are public on [GitHub](https://github.com/shaik-shahansha/sayfill), with a live GitHub Pages preview at [shaik-shahansha.github.io/sayfill](https://shaik-shahansha.github.io/sayfill/). Not yet published to npm, a public CDN or the Chrome Web Store; connect `sayfill.com` as the Pages custom domain using the steps above.
