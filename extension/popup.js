@@ -1,4 +1,5 @@
-const DEFAULTS = { enabled: true, engine: 'browser', fillMode: 'field', showLanguagePicker: true, languages: null, language: '', pausedSites: [] };
+const DEFAULTS = { enabled: true, engine: 'browser', fillMode: 'field', showLanguagePicker: true, languages: null, language: '', pausedSites: [], fieldTypes: null, siteSelectors: {} };
+const TYPES = ((window.Sayfill && window.Sayfill.fieldTypes) || [['text', 'Text'], ['search', 'Search'], ['email', 'Email'], ['tel', 'Phone'], ['url', 'URL'], ['textarea', 'Textarea'], ['contenteditable', 'Editable text']]);
 const ALL = ((window.Sayfill && window.Sayfill.allLanguages) || []).map(([value, label]) => {
   let english = '';
   try { english = new Intl.DisplayNames(['en'], { type: 'language' }).of(value.split('-')[0]) || ''; } catch (e) {}
@@ -7,8 +8,10 @@ const ALL = ((window.Sayfill && window.Sayfill.allLanguages) || []).map(([value,
 const $ = id => document.getElementById(id);
 const ids = ['enabled', 'engine', 'fillMode', 'showLanguagePicker'];
 const selected = new Set();
+const selectedTypes = new Set();
 let currentSite = '';
 let pausedSites = [];
+let siteSelectors = {};
 
 function siteOf(url) {
   try {
@@ -51,12 +54,50 @@ function loadSite() {
     $('siteBox').hidden = false;
     $('siteName').textContent = currentSite;
     $('pauseSite').checked = pausedSites.indexOf(currentSite) !== -1;
+    $('siteSelector').value = siteSelectors[currentSite] || '';
     updateStatus();
   });
 }
 
 function count() {
   $('langCount').textContent = selected.size + ' of ' + ALL.length + ' selected';
+}
+
+function updateTypeCount() {
+  $('typeCount').textContent = selectedTypes.size === TYPES.length ? 'All' : selectedTypes.size + ' of ' + TYPES.length;
+}
+
+function renderFieldTypes() {
+  $('fieldTypes').innerHTML = TYPES.map(([id, label]) =>
+    '<label><input type="checkbox" value="' + id.replace(/"/g, '&quot;') + '"' + (selectedTypes.has(id) ? ' checked' : '') + '><span>' + label.replace(/</g, '&lt;') + '</span></label>'
+  ).join('');
+  $('fieldTypes').querySelectorAll('input').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) {
+        selectedTypes.add(cb.value);
+      } else {
+        selectedTypes.delete(cb.value);
+        if (!selectedTypes.size) {
+          selectedTypes.add(cb.value);
+          cb.checked = true;
+          status('Pick at least one field type.');
+          return;
+        }
+      }
+      updateTypeCount();
+      save();
+    });
+  });
+  updateTypeCount();
+}
+
+function validSelector(value) {
+  try {
+    document.createDocumentFragment().querySelector(value);
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 function refreshLanguageSelect() {
@@ -101,6 +142,12 @@ function load() {
     selected.clear();
     saved.forEach(code => { if (ALL.some(l => l.value === code)) selected.add(code); });
     pausedSites = Array.isArray(s.pausedSites) ? s.pausedSites.slice() : [];
+    const savedTypes = Array.isArray(s.fieldTypes) && s.fieldTypes.length ? s.fieldTypes : TYPES.map(t => t[0]);
+    selectedTypes.clear();
+    savedTypes.forEach(id => { if (TYPES.some(t => t[0] === id)) selectedTypes.add(id); });
+    if (!selectedTypes.size) TYPES.forEach(t => selectedTypes.add(t[0]));
+    siteSelectors = s.siteSelectors && typeof s.siteSelectors === 'object' && !Array.isArray(s.siteSelectors) ? Object.assign({}, s.siteSelectors) : {};
+    renderFieldTypes();
     renderLanguages();
     if (s.language && selected.has(s.language)) $('language').value = s.language;
     loadSite();
@@ -119,7 +166,9 @@ function save() {
     showLanguagePicker: $('showLanguagePicker').checked,
     languages: [...selected],
     language: $('language').value,
-    pausedSites: pausedSites.slice()
+    pausedSites: pausedSites.slice(),
+    fieldTypes: [...selectedTypes],
+    siteSelectors: Object.assign({}, siteSelectors)
   };
   chrome.storage.sync.set(s, updateStatus);
 }
@@ -134,6 +183,18 @@ $('pauseSite').addEventListener('change', () => {
     pausedSites = pausedSites.filter(site => site !== currentSite);
   }
   chrome.storage.sync.set({ pausedSites: pausedSites.slice() }, updateStatus);
+});
+$('siteSelector').addEventListener('change', () => {
+  if (!currentSite) return;
+  const value = $('siteSelector').value.trim();
+  const old = siteSelectors[currentSite] || '';
+  if (value && !validSelector(value)) {
+    status('Invalid CSS selector.');
+    $('siteSelector').value = old;
+    return;
+  }
+  if (value) siteSelectors[currentSite] = value; else delete siteSelectors[currentSite];
+  if (value !== old) chrome.storage.sync.set({ siteSelectors: Object.assign({}, siteSelectors) }, updateStatus);
 });
 $('langSearch').addEventListener('input', filterLanguages);
 $('langAll').addEventListener('click', () => {

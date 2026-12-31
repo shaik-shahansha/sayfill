@@ -97,6 +97,17 @@ test('labels mode splits one sentence into fields in several languages', () => {
   assert.deepEqual(fill('en', 'just some words'), ['just some words', '', '']);
 });
 
+test('field types limit where the widget attaches', () => {
+  const page = load([['name'], ['email', 'email'], ['phone', 'tel']], { sayfillTypes: 'email,tel' });
+  assert.deepEqual([...page.api.fieldTypes.map(([id]) => id)], ['text', 'search', 'email', 'tel', 'url', 'textarea', 'contenteditable']);
+  page.focus(page.fields[0]);
+  assert.equal(page.sessions.length, 0);
+  page.focus(page.fields[1]); page.tapMic(); page.say('asha@example.com');
+  assert.equal(page.fields[1].value, 'asha@example.com');
+  page.focus(page.fields[2]); page.tapMic(); page.say('9876543210');
+  assert.equal(page.fields[2].value, '9876543210');
+});
+
 test('offline engine is opt-in and lists every language', () => {
   const page = load([['a']], { sayfillEngine: 'tinyasr' });
   assert.equal(page.api.engine, 'tinyasr');

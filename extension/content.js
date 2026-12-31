@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var DEFAULTS = { enabled: true, engine: 'browser', fillMode: 'field', showLanguagePicker: true, languages: null, language: '', pausedSites: [] };
+  var DEFAULTS = { enabled: true, engine: 'browser', fillMode: 'field', showLanguagePicker: true, languages: null, language: '', pausedSites: [], fieldTypes: null, siteSelectors: {} };
 
   function siteOf(url) {
     try {
@@ -29,6 +29,15 @@
     };
     if (Array.isArray(s.languages) && s.languages.length) options.languages = s.languages;
     if (s.language) options.language = s.language;
+    var siteSelectors = s.siteSelectors && typeof s.siteSelectors === 'object' && !Array.isArray(s.siteSelectors) ? s.siteSelectors : {};
+    var selector = site && typeof siteSelectors[site] === 'string' ? siteSelectors[site].trim() : '';
+    if (selector) {
+      try {
+        document.createDocumentFragment().querySelector(selector);
+        options.selector = selector;
+      } catch (e) {}
+    }
+    if (Array.isArray(s.fieldTypes) && s.fieldTypes.length) options.types = s.fieldTypes;
     window.Sayfill.init(options);
   }
 

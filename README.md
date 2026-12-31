@@ -17,8 +17,8 @@ By [Shahansha Shaik](https://shahansha.com) · [LinkedIn](https://www.linkedin.c
 ### CDN (recommended)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/sayfill@0.1.1/dist/sayfill.js"
-  integrity="sha384-FxwzducB2LZGQU46gYWt5j7sJaa/7Gk4ap1zB7ZAf3eHNFfM0t1gAJOjc2qLv1+e"
+<script src="https://cdn.jsdelivr.net/npm/sayfill@0.2.0/dist/sayfill.js"
+  integrity="sha384-vahZ6HDHzvc/38vwiblHjc/OBcr4HBWwHkLCVtRMva91E3fPd2wJRtWThKiW08pJ"
   crossorigin="anonymous" defer></script>
 ```
 
@@ -41,7 +41,7 @@ Sayfill auto-initializes and attaches its microphone to eligible text fields whe
 Configure it with data attributes:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/sayfill@0.1.1/dist/sayfill.js"
+<script src="https://cdn.jsdelivr.net/npm/sayfill@0.2.0/dist/sayfill.js"
   data-sayfill-mode="labels"
   data-sayfill-engine="tinyasr"
   data-sayfill-languages="en,es,hi"
@@ -54,6 +54,11 @@ Configure it with data attributes:
 | `engine` | `browser` (default), `tinyasr`, `auto` | Browser Web Speech API; on-device TinyASR WASM; or browser with TinyASR fallback |
 | `languages` | `en,hi,te,...` | Limit the languages shown in the picker |
 | `showLanguagePicker` | `true` (default) | Show the language selector next to the microphone |
+| `selector` | All supported fields | CSS selector to enable specific fields or form containers |
+| `types` | All supported types | Restrict to field types: `text`, `search`, `email`, `tel`, `url`, `textarea`, `contenteditable` |
+| `exclude` | None | CSS selector for fields or containers to skip |
+
+Restrict via script attributes too: `data-sayfill-selector="#contact input" data-sayfill-types="email,tel" data-sayfill-exclude=".no-voice"`. Add `data-sayfill-ignore` to an individual field to exclude it.
 
 Or configure it from JavaScript:
 
@@ -93,7 +98,7 @@ Text, search, email, telephone and URL inputs, textareas, and simple `contentedi
 
 ## Chrome extension
 
-A Manifest V3 Chrome extension adds Sayfill to every text field on every website with no code changes. Its popup controls enable/disable, per-site pause/resume, engine, fill mode, language picker visibility and languages. It is not yet published on the Chrome Web Store; the source is in [`extension/`](extension) and installation instructions are in the [extension docs](https://sayfill.com/docs.html#extension).
+A Manifest V3 Chrome extension adds Sayfill to every text field on every website with no code changes. Its popup controls enable/disable, per-site pause/resume, engine, fill mode, field types to enable, an optional per-site CSS selector, language picker visibility and languages. It is not yet published on the Chrome Web Store; the source is in [`extension/`](extension) and installation instructions are in the [extension docs](https://sayfill.com/docs.html#extension).
 
 ## Privacy and limitations
 

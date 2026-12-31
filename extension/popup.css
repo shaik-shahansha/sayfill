@@ -14,6 +14,14 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: #086c55; }
 .site-box[hidden] { display: none; }
 .site-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
 .site-head span { color: #63786f; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+.site-box .sub-field { gap: 4px; font-size: 11px; font-weight: 700; }
+.site-box input[type="text"] { width: 100%; padding: 7px 9px; border: 1px solid #cddfd1; border-radius: 8px; background: #fff; color: #153e35; font: 11px system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.fields-box { border: 1px solid #dce7df; border-radius: 10px; background: #fff; padding: 8px 10px; }
+.fields-box summary { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 800; }
+.fields-box summary span { color: #63786f; font-size: 11px; font-weight: 600; }
+.type-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 8px; }
+.type-list label { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.hint { margin: 7px 0 0; color: #63786f; font-size: 11px; }
 .lang-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 800; margin-top: 2px; }
 .lang-head span { color: #63786f; font-size: 11px; font-weight: 600; }
 .lang-tools { display: flex; gap: 6px; }
