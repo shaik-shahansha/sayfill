@@ -41,7 +41,7 @@ The site is live at **https://sayfill.com/** (Hostinger) with a direct GitHub Pa
 
 - **SEO:** canonical, Open Graph, `robots.txt` and `sitemap.xml` all point to `https://sayfill.com/`; search engines treat Hostinger as canonical and the GitHub Pages copy as the mirror.
 - **Do not set a custom domain in GitHub Pages settings.** That would make `github.io/sayfill` redirect to `sayfill.com`; keeping the custom domain empty lets corporate networks that block `sayfill.com` use the GitHub Pages copy.
-- **Hostinger:** upload the static files to `public_html`, enable HTTPS, and redirect `www.sayfill.com` to `sayfill.com`.
+- **Hostinger deploy:** `.github/workflows/hostinger.yml` uploads the public static files and `.htaccess` to `public_html` on every push to `main` after repository secrets `HOSTINGER_FTP_HOST`, `HOSTINGER_FTP_USER` and `HOSTINGER_FTP_PASS` are added. It validates canonical/OG/robots/sitemap SEO checks before uploading, never deletes remote files, and verifies live canonical tags, redirects and the direct GitHub Pages mirror afterward.
 - **Fallback script for restricted networks:** `https://shaik-shahansha.github.io/sayfill/dist/sayfill.js`.
 
 ## Install the widget on another website

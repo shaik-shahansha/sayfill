@@ -1,0 +1,86 @@
+name: Deploy site to Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "demo.html"
+      - "docs.html"
+      - "roadmap.html"
+      - "site.css"
+      - "site.js"
+      - "demo.js"
+      - "dist/**"
+      - "assets/**"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "LICENSE"
+      - "THIRD_PARTY_NOTICES.md"
+      - "third_party/tinyasr-LICENSE.txt"
+      - "scripts/deploy-hostinger.py"
+      - ".github/workflows/hostinger.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
+      FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+      FTP_PASS: ${{ secrets.HOSTINGER_FTP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Hostinger secrets
+        id: ready
+        shell: bash
+        run: |
+          if [ -n "$FTP_HOST" ] && [ -n "$FTP_USER" ] && [ -n "$FTP_PASS" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Hostinger deploy skipped::Add repository secrets HOSTINGER_FTP_HOST, HOSTINGER_FTP_USER and HOSTINGER_FTP_PASS to enable automatic Hostinger deployment."
+          fi
+
+      - name: Upload static site to Hostinger
+        if: steps.ready.outputs.enabled == 'true'
+        run: python3 scripts/deploy-hostinger.py
+
+      - name: Verify live site, SEO tags, redirects and mirror
+        if: steps.ready.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl_retry=(--retry 6 --retry-delay 5 --retry-all-errors -fsSL)
+
+          check_page() {
+            local url="$1"
+            local needle="$2"
+            local out="$3"
+            curl "${curl_retry[@]}" -o "$out" "$url"
+            grep -qF "$needle" "$out"
+          }
+
+          check_page "https://sayfill.com/" '<link rel="canonical" href="https://sayfill.com/">' /tmp/sayfill-home.html
+          check_page "https://sayfill.com/demo.html" '<link rel="canonical" href="https://sayfill.com/demo.html">' /tmp/sayfill-demo.html
+          check_page "https://sayfill.com/docs.html" '<link rel="canonical" href="https://sayfill.com/docs.html">' /tmp/sayfill-docs.html
+          check_page "https://sayfill.com/roadmap.html" '<link rel="canonical" href="https://sayfill.com/roadmap.html">' /tmp/sayfill-roadmap.html
+          check_page "https://sayfill.com/robots.txt" 'Sitemap: https://sayfill.com/sitemap.xml' /tmp/sayfill-robots.txt
+
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/dist/sayfill.js
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-image.jpg
+
+          test "$(curl -sS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null -w '%{http_code} %{redirect_url}' https://www.sayfill.com/)" = "301 https://sayfill.com/"
+          test "$(curl -sS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null -w '%{http_code} %{redirect_url}' http://sayfill.com/)" = "301 https://sayfill.com/"
+
+          mirror_code="$(curl -sS --retry 6 --retry-delay 5 --retry-all-errors -o /tmp/sayfill-mirror.html -w '%{http_code}' https://shaik-shahansha.github.io/sayfill/)"
+          test "$mirror_code" = "200"
+          grep -qF '<link rel="canonical" href="https://sayfill.com/">' /tmp/sayfill-mirror.html
