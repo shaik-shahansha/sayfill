@@ -3,6 +3,8 @@ node_modules/
 *.tgz
 *.zip
 sayfill-extension-*.zip
+*.py
+!scripts/deploy-hostinger.py
 
 # Local preview and temporary test files
 .tmp-*/
