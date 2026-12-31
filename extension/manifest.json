@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sayfill — Voice form filling for every website",
   "short_name": "Sayfill",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Say it. It fills. Adds multilingual voice input to any form on any website. Browser Web Speech API by default, with optional offline TinyASR.",
   "icons": {
     "16": "icons/icon16.png",
