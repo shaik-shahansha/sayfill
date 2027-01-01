@@ -34,7 +34,7 @@ Verify after download:
 
 ```powershell
 Get-FileHash sayfill-keyboard-1.0.0.apk -Algorithm SHA256
-# expected: 7A2284E575216F8FF37711BA10EA46DC5BBDD74F5984652C641C2FC5BF898BAD
+# expected: 1632B4AAF6899508E42E2F6141D8BD60974EAD9CB50E2391567DF4D050D26FB5
 ```
 
 > The APK is signed with the project's local upload key (`CN=Sayfill Keyboard`, RSA 4096, cert SHA-256 `b39ec194ec8d50954a511a0da8f3e45b0916049af78311c58b7c9f307ac306c4`). If you install from this APK and later move to Google Play, Play App Signing may use a different signing certificate, so Android may require uninstalling first. Back up your notes before switching.
@@ -55,7 +55,7 @@ For Play Internal testing install `sayfill-keyboard-1.0.0.aab` through Play Cons
 - Signed release APK installed and launched on Android 15 (API 35) x86_64 emulator; final signed APK also installed on a physical Samsung Galaxy S23 Ultra (Android 17, arm64-v8a) for owner testing.
 - English (`en-ru-uk`) and Spanish (`en-es-it-pt`) packs downloaded through primary/fallback hosts; language switching and picker verified. Download progressed to 98% while switching General ↔ Languages tabs with no freeze.
 - Native companion UI verified: General setup + default-keyboard card + Keyboard layout selector, Dictate test pad with sample text and Share/Save/Clear, Languages search/download/storage, Notes list with saved note, Share sheet, Copy/Delete, Share all/Clear all.
-- Keyboard rendered with correct nav insets in Android Settings search and the app test pad. QWERTY tap typing (`hell o`), Shift (`H`), symbols page, space and Enter verified; swipe typing correctly decoded **hello** and **thanks**; Select all highlighted text and Backspace cleared it; backspace hold-to-repeat verified; QWERTY default persisted to the next keyboard open; QWERTY Voice chip returned to the voice panel; inline mic showed listening/stop/no-speech states cleanly. Last-panel retention (switch to QWERTY and it stays active when the keyboard reopens after sending a message until Voice is tapped) and row-gap key taps (gaps before `a` / after `l` type those keys) are included in this build.
+- Keyboard rendered with correct nav insets in Android Settings search and the app test pad. QWERTY tap typing (`hell o`), Shift (`H`), symbols page, space and Enter verified; swipe typing correctly decoded **hello** and **thanks**; Select all highlighted text and Backspace cleared it; backspace hold-to-repeat verified; QWERTY default persisted to the next keyboard open; QWERTY Voice chip returned to the voice panel; inline mic showed listening/stop/no-speech states cleanly. Last-panel retention (switch to QWERTY and it stays active when the keyboard reopens after closing until Voice is tapped) and row-gap key taps (gaps before `a` / after `l` type those keys) were verified on the Android emulator in Settings search; chat-app send/reopen behavior uses the same keyboard reopen path and is pending a final physical-phone check.
 - Theme verified: General System/Light/Dark (System default), system dark-mode following, and the keyboard theme toggle from both voice and QWERTY panels (preserving the open panel). Screenshots regenerated on the final release build including a dark-theme capture.
 - Host TinyASR smoke test transcribed synthetic speech at ~69× real time.
 - `lintVitalRelease`, `apksigner verify`, `zipalign -P 16` and AAB native-lib checks passed.
