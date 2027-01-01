@@ -333,13 +333,25 @@
     if (!activeTab && !$('pgExpDevScript')) return;
     const cfg = readConfig();
     if (!cfg || !cfg.valid) return;
-    $('pgExpDevScript').textContent = buildScriptTag(cfg, `Experimental selection: ${expSelectedMethodText} - preview in Playground; core Sayfill free-flow script support is coming next`);
-    $('pgExpSelection').textContent = `Selected experimental method: ${expSelectedMethodText}. The script tag above is the real v0.4.0 widget settings; whole-form extraction currently runs only in this Playground.`;
+    $('pgExpDevScript').textContent = buildScriptTag(cfg, `Advanced - experimental selection: ${expSelectedMethodText} - preview in Playground; core Sayfill free-flow script support is coming next`);
+    $('pgExpSelection').textContent = `Selected method in Advanced - experimental: ${expSelectedMethodText}. The script tag above is the real v0.4.0 widget settings; whole-form extraction currently runs only in this Playground.`;
+  }
+
+  function showMethodPane(method) {
+    document.querySelectorAll('[data-method-tab]').forEach(tab => {
+      const active = tab.dataset.methodTab === method;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-method-pane]').forEach(pane => {
+      pane.hidden = pane.dataset.methodPane !== method;
+    });
   }
 
   function selectExpMethod(method, label) {
     expMethod = method;
     expSelectedMethodText = label;
+    showMethodPane(method);
     updateExpDevScript();
   }
 
@@ -422,6 +434,14 @@ Reply with raw JSON only, no markdown and no explanation.`;
   }
 
   function bindExperimentalTab() {
+    document.querySelectorAll('[data-method-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const method = tab.dataset.methodTab;
+        if (method === 'rules') selectExpMethod('rules', 'Rule-based (no AI)');
+        else if (method === 'local') selectExpMethod('local', `Transformers.js local model (${($('expModelId').value || $('expModelSelect').value || '').split('/').pop()})`);
+        else selectExpMethod('builtin', 'Browser built-in LanguageModel');
+      });
+    });
     $('expTranscript').addEventListener('input', () => { $('expDemoResult').textContent = ''; });
     $('expResetBtn').addEventListener('click', resetExpForm);
     $('expModelSelect').addEventListener('change', event => {
