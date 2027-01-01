@@ -57,6 +57,10 @@ Configure it with data attributes:
 | `selector` | All supported fields | CSS selector matching the fields to enable (not the form container) |
 | `types` | All supported types | Restrict to field types: `text`, `search`, `email`, `tel`, `url`, `textarea`, `contenteditable` |
 | `exclude` | None | CSS selector for fields or containers to skip |
+| `formExtract` | `rules` | Whole-form mode extractor: `rules` (offline), `local` (Transformers.js small model), or `builtin` (Chrome/Edge `LanguageModel`) |
+| `model` | SmolLM2-360M Instruct ONNX | Local model id when `formExtract` is `local` |
+| `modelHost` | Hugging Face | Model download host, e.g. `https://www.modelscope.cn/models/` |
+| `modelDtype` | `q4` | Quantization dtype for the local extractor |
 
 Restrict via script attributes too: `data-sayfill-selector="#contact input" data-sayfill-types="email,tel" data-sayfill-exclude=".no-voice"`. Other script attributes: `data-sayfill-lang`, `data-sayfill-languages`, `data-sayfill-mode`, `data-sayfill-engine`, `data-sayfill-picker="false"`, `data-sayfill-pause-ms`, `data-sayfill-observe="false"`, and for whole-form mode: `data-sayfill-extract`, `data-sayfill-model`, `data-sayfill-model-host`, `data-sayfill-model-dtype`. Add `data-sayfill-ignore` to an individual field to exclude it.
 
@@ -90,6 +94,14 @@ See the [documentation](https://sayfill.com/docs.html) for all options, callback
 
 For `local`, optionally set `data-sayfill-model`, `data-sayfill-model-host` (for example `https://www.modelscope.cn/models/`), and `data-sayfill-model-dtype="q4"`. For `builtin`, enable the Prompt API in Chrome/Edge; see the Playground for exact steps.
 
+### Whole-form extraction engines
+
+- **rules** (default) — deterministic field-pattern and select-option matching; instant, offline, no model.
+- **local** — lazy-loads a Transformers.js small instruct model in the browser; downloads once and caches it.
+- **builtin** — uses the browser built-in `LanguageModel` in Chrome or Edge after enabling the Prompt API.
+
+In form mode, focus any field, speak one sentence, then tap the stop button. Sayfill fills matching inputs and selects and dispatches `input` and `change` events. Review model-filled values before submitting.
+
 ## Speech engines
 
 - **Browser Web Speech API (default)** — built into Chromium-based browsers; no download. May require internet access and may process audio through the browser vendor.
@@ -108,18 +120,18 @@ Text, search, email, telephone and URL inputs, textareas, and simple `contentedi
 
 ## Chrome extension
 
-A Manifest V3 Chrome extension adds Sayfill to every text field on every website with no code changes. Its popup controls enable/disable, per-site pause/resume, engine, fill mode, field types to enable, an optional per-site CSS selector, language picker visibility and languages. It is not yet published on the Chrome Web Store; the source is in [`extension/`](extension) and installation instructions are in the [extension docs](https://sayfill.com/docs.html#extension).
+A Manifest V3 Chrome extension adds Sayfill to every text field on every website with no code changes. Its popup controls enable/disable, per-site pause/resume, speech engine (browser, TinyASR offline or Auto), fill mode, field types to enable, an optional per-site CSS selector, language picker visibility and languages. It is not yet published on the Chrome Web Store (review pending); the source is in [`extension/`](extension) and installation instructions are in the [extension docs](https://sayfill.com/docs.html#extension). Whole-form `form` mode is currently available through the script tag and [Playground](https://sayfill.com/playground.html).
 
 ## Privacy and limitations
 
 - Sayfill does not send field values to a Sayfill server and includes no account, analytics or tracking.
-- The default browser engine may send audio to your browser vendor and may need internet access. For on-device transcription, enable the TinyASR offline engine.
+- The default browser engine may send audio to your browser vendor and may need internet access. For on-device transcription, enable the TinyASR offline engine. Whole-form mode runs locally in the browser: `rules` needs no network, `local` downloads the chosen model from the configured host once and caches it, and `builtin` uses the browser on-device model after browser download. No Sayfill server receives form data; remote AI is not implemented.
 - Recognition is speech-to-text, not translation. Accuracy varies by language, microphone, device and engine; review names, numbers and other important fields before submitting.
 - Host sites remain responsible for consent, accessibility, data processing and their own form submissions.
 
 ## Browser support
 
-The browser engine needs `SpeechRecognition` or `webkitSpeechRecognition`; support and locale coverage vary. The offline engine needs WebAssembly, `DecompressionStream`, `AudioWorklet` and Web Workers. Microphone access requires HTTPS or localhost. Test in your target browsers, including mobile Chrome, before rollout.
+The browser engine needs `SpeechRecognition` or `webkitSpeechRecognition`; support and locale coverage vary. The offline engine needs WebAssembly, `DecompressionStream`, `AudioWorklet` and Web Workers. Whole-form `rules` needs no model; `local` needs WebGPU or WebAssembly and enough storage for the model cache; `builtin` needs Chrome or Edge Prompt API support and model eligibility. Microphone access requires HTTPS or localhost. Test in your target browsers, including mobile Chrome, before rollout.
 
 ## Contributing
 
