@@ -12,6 +12,8 @@ Sayfill adds a microphone to ordinary text fields and writes what you say into t
 
 By [Shahansha Shaik](https://shahansha.com) · [LinkedIn](https://www.linkedin.com/in/shahansha) · [GitHub](https://github.com/shaik-shahansha)
 
+**Android app (testing build):** [Sayfill Keyboard](https://sayfill.com/mobile.html) is a free, private, offline voice keyboard for Android in 75+ languages with a built-in QWERTY + swipe panel, light/dark themes and a four-tab companion app (General/Dictate/Languages/Notes) — on-device TinyASR, no account/ads/recordings, optional text-only local notes. [Download testing APK](https://github.com/shaik-shahansha/sayfill/releases/download/android-v1.0.0/sayfill-keyboard-1.0.0.apk) · [Android page](https://sayfill.com/mobile.html) · [Build/architecture](android/README.md) · [Play Store release kit](store/android/README.md) · [Privacy policy](https://sayfill.com/privacy.html).
+
 ## Install
 
 ### CDN (recommended)

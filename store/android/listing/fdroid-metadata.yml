@@ -1,0 +1,77 @@
+# F-Droid metadata template for Sayfill Keyboard (com.sayfill.keyboard)
+# Copy this file to metadata/com.sayfill.keyboard.yml in an fdroiddata merge request.
+#
+# IMPORTANT — before submitting to F-Droid:
+#   1. Commit and tag the Android source (tag android-v1.0.0) and replace
+#      REPLACE_WITH_RELEASE_COMMIT with the full commit hash (or use Builds.commit).
+#   2. F-Droid builds on Linux. Add a POSIX build-native.sh (or a Gradle task that invokes
+#      cargo with the NDK toolchain) and make sure the checked-in prebuilt .so files in
+#      app/src/main/jniLibs are rebuilt from source during the build. F-Droid's scanner
+#      flags unexplained prebuilt native binaries. The existing scripts/build-native.ps1
+#      documents the exact NDK/cargo steps to port.
+#   3. Confirm the Gradle task and output path against a clean F-Droid build VM; with no
+#      keystore.properties the release task produces an unsigned APK that F-Droid signs.
+#   4. Remove this comment block and any fields F-Droid flags as unknown in `fdroid lint`.
+
+Categories:
+  - Tools
+
+License: MIT
+
+AuthorName: Shahansha Shaik
+AuthorWebSite: https://shahansha.com
+WebSite: https://sayfill.com/mobile.html
+SourceCode: https://github.com/shaik-shahansha/sayfill
+IssueTracker: https://github.com/shaik-shahansha/sayfill/issues
+Changelog: https://github.com/shaik-shahansha/sayfill/blob/main/android/CHANGELOG.md
+
+AutoName: Sayfill Keyboard
+
+Summary: Free offline voice typing in 75+ languages
+
+Description: |
+  Sayfill Keyboard is a free, private voice keyboard for Android. Tap the
+  microphone and speak in 75+ languages into standard text fields in chat apps,
+  email, social apps, notes and mobile browser forms. After one language-pack
+  download, dictation runs fully offline on the device with the TinyASR engine.
+
+  * 75+ languages across 37 shared packs; choose one language per session.
+  * On-device speech recognition: audio is processed in memory and never saved
+    or uploaded. No account, no ads and no analytics.
+  * Voice-first keyboard that opens on a large microphone panel, plus a
+    built-in QWERTY layout with Shift, symbols, local swipe typing (bundled
+    English dictionary) and Undo, Select all, Space, Backspace and Enter.
+    Switch between Voice and QWERTY inside the keyboard; choose the opening
+    layout in settings.
+  * Native tabbed companion app (General, Dictate, Languages, Notes) for
+    setup, default keyboard selection, Voice/QWERTY opening layout,
+    System/Light/Dark theme (+ quick keyboard theme toggle), testing
+    dictation with Share / Save note / Clear, background language-pack
+    downloads, and an optional local notes list (off by default; text only,
+    no audio).
+  * Only Microphone and Internet permissions. Internet is used only to download
+    language packs over HTTPS from Hugging Face or GitHub.
+
+  Android 8.0+ only in 1.0.0. Language packs are 30-40 MB each and need one
+  initial download. No audio library, cloud sync or AI summaries.
+
+  Privacy policy: https://sayfill.com/privacy.html
+
+RepoType: git
+Repo: https://github.com/shaik-shahansha/sayfill.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: REPLACE_WITH_RELEASE_COMMIT
+    subdir: android
+    gradle:
+      - assembleRelease
+    output: app/build/outputs/apk/release/app-release-unsigned.apk
+    ndk: 28.2.13676358
+    prebuild: echo "Replace with Linux steps to install Rust targets and build libsayfill_core.so from core/"
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1

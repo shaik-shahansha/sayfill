@@ -14,6 +14,26 @@ coverage/
 # Maintainer-only release guide and store assets (kept locally, not published)
 docs/RELEASE.md
 store-assets/
+store/android/assets/raw/
+
+# Android local SDK, build outputs and signing material (never commit)
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/captures/
+android/.cxx/
+android/core/target/
+android/local.properties
+android/keystore/
+android/keystore.properties
+android/release/
+android/*.jks
+android/**/*.keystore
+android/**/*.apk
+android/**/*.aab
+__pycache__/
+*.pyc
 
 # Environment files
 .env

@@ -1,0 +1,38 @@
+Sayfill Keyboard — third-party notices
+
+Sayfill Keyboard's own source code is licensed under the MIT License (see the repository LICENSE).
+
+TinyASR (native speech recognition engine and model files)
+- Project: https://github.com/dkaraush/tinyasr (pinned in this repository at android/third_party/tinyasr)
+- License: Apache License 2.0 (full text in TINYASR_LICENSE.txt)
+- Copyright: TinyASR authors and contributors
+- Models: published by Telegram Messenger at https://huggingface.co/TelegramMessenger/TinyASR
+- Models were trained primarily on YODAS v3 (ESPnet, CC BY 3.0) and use Silero VAD (MIT).
+
+Rust JNI bridge dependencies (linked into libsayfill_core.so)
+- jni 0.21 — MIT / Apache-2.0
+- jni-sys 0.4 — MIT / Apache-2.0
+- cesu8 1.1 — Apache-2.0 / MIT
+- combine 4.x — MIT
+- thiserror 1.x / thiserror-impl — MIT / Apache-2.0
+- log 0.4 — MIT / Apache-2.0
+- bytes 1.x — MIT
+- memchr 2.x — Unlicense / MIT
+- proc-macro2, quote, syn (build-time only) — MIT / Apache-2.0
+
+Android framework and Kotlin standard library are used under their respective licenses.
+
+Swipe / glide typing dictionary (assets/glide/qwerty_en.tsv)
+- Source: English word-frequency list adapted for gesture typing by Voice Keyboard
+  (https://github.com/rustemar/voice-keyboard, MIT-licensed app code), which derives
+  its English counts from FrequencyWords by Hermit Dave
+  (https://github.com/hermitdave/FrequencyWords, CC BY-SA 4.0).
+- Sayfill's qwerty_en.tsv is a filtered subset (top ~12,000 common words) of that
+  adapted English list and remains licensed under Creative Commons
+  Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Full license text:
+  assets/glide/CC-BY-SA-4.0.txt. Upstream notice:
+  assets/glide/VOICE_KEYBOARD_NOTICE.txt.
+- FrequencyWords counted tokens from OPUS OpenSubtitles 2018; see
+  assets/glide/VOICE_KEYBOARD_NOTICE.txt for full source credits.
+- Sayfill's QwertyView and SwipeDecoder implementation is original MIT-licensed code.
+  No Voice Keyboard source code is copied into Sayfill.

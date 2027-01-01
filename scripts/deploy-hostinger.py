@@ -19,10 +19,15 @@ PAGES = {
     "playground.html": "https://sayfill.com/playground.html",
     "docs.html": "https://sayfill.com/docs.html",
     "roadmap.html": "https://sayfill.com/roadmap.html",
+    "mobile.html": "https://sayfill.com/mobile.html",
     "privacy.html": "https://sayfill.com/privacy.html",
     "terms.html": "https://sayfill.com/terms.html",
     "ai-disclaimer.html": "https://sayfill.com/ai-disclaimer.html",
     "cookies.html": "https://sayfill.com/cookies.html",
+}
+
+PAGE_OG_IMAGES = {
+    "mobile.html": "https://sayfill.com/assets/og-mobile.jpg",
 }
 
 SITE_FILES = [
@@ -31,6 +36,7 @@ SITE_FILES = [
     "playground.html",
     "docs.html",
     "roadmap.html",
+    "mobile.html",
     "privacy.html",
     "terms.html",
     "ai-disclaimer.html",
@@ -44,7 +50,16 @@ SITE_FILES = [
     "favicon.ico",
     "assets/og-image.jpg",
     "assets/apple-touch-icon.png",
+    "assets/og-mobile.jpg",
     "assets/shahansha.jpg",
+    "assets/sayfill-keyboard-preview.png",
+    "assets/sayfill-keyboard-setup.png",
+    "assets/sayfill-keyboard-dictate.png",
+    "assets/sayfill-keyboard-languages.png",
+    "assets/sayfill-keyboard-picker.png",
+    "assets/sayfill-keyboard-qwerty.png",
+    "assets/sayfill-keyboard-dark.png",
+    "assets/sayfill-keyboard-notes.png",
     "robots.txt",
     "sitemap.xml",
     "LICENSE",
@@ -68,8 +83,9 @@ def check_seo():
             raise SystemExit(f"SEO guard failed: {page} canonical must be {canonical}")
         if f'<meta property="og:url" content="{canonical}">' not in html:
             raise SystemExit(f"SEO guard failed: {page} og:url must be {canonical}")
-        if '<meta property="og:image" content="https://sayfill.com/assets/og-image.jpg">' not in html:
-            raise SystemExit(f"SEO guard failed: {page} og:image must use sayfill.com")
+        og_image = PAGE_OG_IMAGES.get(page, "https://sayfill.com/assets/og-image.jpg")
+        if f'<meta property="og:image" content="{og_image}">' not in html:
+            raise SystemExit(f"SEO guard failed: {page} og:image must be {og_image}")
         if re.search(r'<meta\s+name="robots"[^>]*content="[^"]*noindex', html, re.I):
             raise SystemExit(f"SEO guard failed: {page} must not contain noindex")
 

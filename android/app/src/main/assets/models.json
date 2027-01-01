@@ -1,0 +1,1028 @@
+{
+  "schema": 1,
+  "tinyasrVersion": 10,
+  "upstreamCommit": "caecfc07cc1ebc5cc13337642ae7641c56455a6d",
+  "helpers": {
+    "lid": {
+      "file": "tinylid.bin",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tinylid.bin.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/tinylid.bin.gz",
+      "version": 10,
+      "sizeBytes": 3878012
+    },
+    "para": {
+      "file": "tinypar.tpar",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tinypar.tpar.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/tinypar.tpar.gz",
+      "version": 10,
+      "sizeBytes": 714848
+    },
+    "vad": {
+      "file": "silero_vad.onnx",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/silero_vad.onnx.gz",
+      "version": 10,
+      "sizeBytes": 1936861
+    }
+  },
+  "packs": [
+    {
+      "id": "en-ru-uk",
+      "file": "en-ru-uk.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-ru-uk.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/en-ru-uk.tzf.gz",
+      "version": 10,
+      "sizeBytes": 33400935,
+      "languages": [
+        "en",
+        "ru",
+        "uk"
+      ]
+    },
+    {
+      "id": "en-es-it-pt",
+      "file": "en-es-it-pt.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-es-it-pt.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/en-es-it-pt.tzf.gz",
+      "version": 10,
+      "sizeBytes": 32201841,
+      "languages": [
+        "es",
+        "it",
+        "pt"
+      ]
+    },
+    {
+      "id": "fr-de",
+      "file": "fr-de.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/fr-de.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/fr-de.tzf.gz",
+      "version": 10,
+      "sizeBytes": 32274593,
+      "languages": [
+        "fr",
+        "de"
+      ]
+    },
+    {
+      "id": "pl-cs-sk",
+      "file": "pl-cs-sk.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/pl-cs-sk.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/pl-cs-sk.tzf.gz",
+      "version": 10,
+      "sizeBytes": 31813790,
+      "languages": [
+        "pl",
+        "cs",
+        "sk"
+      ]
+    },
+    {
+      "id": "nl-sv-no-da-is-af",
+      "file": "nl-sv-no-da-is-af.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/nl-sv-no-da-is-af.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/nl-sv-no-da-is-af.tzf.gz",
+      "version": 10,
+      "sizeBytes": 38278216,
+      "languages": [
+        "nl",
+        "sv",
+        "no-Bokmål",
+        "no-Nynorsk",
+        "da",
+        "is",
+        "af"
+      ]
+    },
+    {
+      "id": "ro-sq",
+      "file": "ro-sq.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ro-sq.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ro-sq.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36809390,
+      "languages": [
+        "ro",
+        "sq"
+      ]
+    },
+    {
+      "id": "hu-fi-et",
+      "file": "hu-fi-et.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/hu-fi-et.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/hu-fi-et.tzf.gz",
+      "version": 10,
+      "sizeBytes": 37774766,
+      "languages": [
+        "hu",
+        "fi",
+        "et"
+      ]
+    },
+    {
+      "id": "el",
+      "file": "el.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/el.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/el.tzf.gz",
+      "version": 10,
+      "sizeBytes": 35845004,
+      "languages": [
+        "el"
+      ]
+    },
+    {
+      "id": "bg-sr-hr-bs-sl-mk",
+      "file": "bg-sr-hr-bs-sl-mk.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bg-sr-hr-bs-sl-mk.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/bg-sr-hr-bs-sl-mk.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36792926,
+      "languages": [
+        "bg",
+        "sr",
+        "sr-Latn",
+        "hr",
+        "bs",
+        "sl",
+        "mk"
+      ]
+    },
+    {
+      "id": "be",
+      "file": "be.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/be.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/be.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36771925,
+      "languages": [
+        "be"
+      ]
+    },
+    {
+      "id": "lt-lv",
+      "file": "lt-lv.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/lt-lv.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/lt-lv.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36807639,
+      "languages": [
+        "lt",
+        "lv"
+      ]
+    },
+    {
+      "id": "hi-mr-ur",
+      "file": "hi-mr-ur.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/hi-mr-ur.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/hi-mr-ur.tzf.gz",
+      "version": 10,
+      "sizeBytes": 31845599,
+      "languages": [
+        "hi",
+        "hi-Deva",
+        "mr",
+        "mr-Deva",
+        "ur"
+      ]
+    },
+    {
+      "id": "bn",
+      "file": "bn.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bn.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/bn.tzf.gz",
+      "version": 10,
+      "sizeBytes": 35834382,
+      "languages": [
+        "bn"
+      ]
+    },
+    {
+      "id": "gu-bn-pa-si-or-as",
+      "file": "gu-bn-pa-si-or-as.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/gu-bn-pa-si-or-as.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/gu-bn-pa-si-or-as.tzf.gz",
+      "version": 10,
+      "sizeBytes": 38290793,
+      "languages": [
+        "gu",
+        "pa",
+        "si",
+        "or",
+        "as"
+      ]
+    },
+    {
+      "id": "ta-te-kn-ml",
+      "file": "ta-te-kn-ml.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ta-te-kn-ml.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ta-te-kn-ml.tzf.gz",
+      "version": 10,
+      "sizeBytes": 38749394,
+      "languages": [
+        "ta",
+        "te",
+        "kn",
+        "ml"
+      ]
+    },
+    {
+      "id": "zh",
+      "file": "zh.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/zh.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/zh.tzf.gz",
+      "version": 10,
+      "sizeBytes": 37248441,
+      "languages": [
+        "zh-Hans",
+        "zh-Hant"
+      ]
+    },
+    {
+      "id": "ja",
+      "file": "ja.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ja.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ja.tzf.gz",
+      "version": 10,
+      "sizeBytes": 38764152,
+      "languages": [
+        "ja",
+        "ja-Hira",
+        "ja-Kana"
+      ]
+    },
+    {
+      "id": "yue",
+      "file": "yue.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/yue.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/yue.tzf.gz",
+      "version": 10,
+      "sizeBytes": 39728127,
+      "languages": [
+        "yue"
+      ]
+    },
+    {
+      "id": "ko",
+      "file": "ko.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ko.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ko.tzf.gz",
+      "version": 10,
+      "sizeBytes": 37771646,
+      "languages": [
+        "ko"
+      ]
+    },
+    {
+      "id": "ar",
+      "file": "ar.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ar.tzf.gz",
+      "version": 10,
+      "sizeBytes": 31288207,
+      "languages": [
+        "ar",
+        "ar-EG",
+        "ar-Levantine",
+        "ar-Gulf",
+        "ar-IQ",
+        "ar-MA",
+        "ar-DZ",
+        "ar-TN",
+        "ar-LY",
+        "ar-SD",
+        "ar-YE",
+        "ar-MR"
+      ]
+    },
+    {
+      "id": "fa",
+      "file": "fa.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/fa.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/fa.tzf.gz",
+      "version": 10,
+      "sizeBytes": 35815700,
+      "languages": [
+        "fa"
+      ]
+    },
+    {
+      "id": "am",
+      "file": "am.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/am.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/am.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36730123,
+      "languages": [
+        "am"
+      ]
+    },
+    {
+      "id": "ku",
+      "file": "ku.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ku.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ku.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36787172,
+      "languages": [
+        "ku-Kurmanji",
+        "ku-Sorani"
+      ]
+    },
+    {
+      "id": "he",
+      "file": "he.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/he.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/he.tzf.gz",
+      "version": 10,
+      "sizeBytes": 37799563,
+      "languages": [
+        "he"
+      ]
+    },
+    {
+      "id": "id-ms",
+      "file": "id-ms.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/id-ms.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/id-ms.tzf.gz",
+      "version": 10,
+      "sizeBytes": 31307751,
+      "languages": [
+        "id",
+        "ms"
+      ]
+    },
+    {
+      "id": "vi",
+      "file": "vi.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/vi.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/vi.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36794081,
+      "languages": [
+        "vi"
+      ]
+    },
+    {
+      "id": "th-lo",
+      "file": "th-lo.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/th-lo.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/th-lo.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36804890,
+      "languages": [
+        "th",
+        "lo"
+      ]
+    },
+    {
+      "id": "my",
+      "file": "my.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/my.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/my.tzf.gz",
+      "version": 10,
+      "sizeBytes": 35838550,
+      "languages": [
+        "my"
+      ]
+    },
+    {
+      "id": "en-km",
+      "file": "en-km.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-km.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/en-km.tzf.gz",
+      "version": 10,
+      "sizeBytes": 30127841,
+      "languages": [
+        "km"
+      ]
+    },
+    {
+      "id": "tr-az",
+      "file": "tr-az.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tr-az.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/tr-az.tzf.gz",
+      "version": 10,
+      "sizeBytes": 31313514,
+      "languages": [
+        "tr",
+        "az"
+      ]
+    },
+    {
+      "id": "uz",
+      "file": "uz.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/uz.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/uz.tzf.gz",
+      "version": 10,
+      "sizeBytes": 34192850,
+      "languages": [
+        "uz-Latn",
+        "uz-Latin-Russian",
+        "uz-Cyrl"
+      ]
+    },
+    {
+      "id": "kk-ky",
+      "file": "kk-ky.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/kk-ky.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/kk-ky.tzf.gz",
+      "version": 10,
+      "sizeBytes": 37766871,
+      "languages": [
+        "kk",
+        "ky"
+      ]
+    },
+    {
+      "id": "tg",
+      "file": "tg.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tg.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/tg.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36742404,
+      "languages": [
+        "tg"
+      ]
+    },
+    {
+      "id": "tk",
+      "file": "tk.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tk.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/tk.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36778359,
+      "languages": [
+        "tk"
+      ]
+    },
+    {
+      "id": "mn",
+      "file": "mn.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/mn.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/mn.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36715471,
+      "languages": [
+        "mn"
+      ]
+    },
+    {
+      "id": "tt-ba",
+      "file": "tt-ba.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tt-ba.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/tt-ba.tzf.gz",
+      "version": 10,
+      "sizeBytes": 37754690,
+      "languages": [
+        "tt",
+        "ba"
+      ]
+    },
+    {
+      "id": "ka-hy",
+      "file": "ka-hy.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ka-hy.tzf.gz",
+      "mirrorUrl": "https://raw.githubusercontent.com/dkaraush/tinyasr/caecfc07cc1ebc5cc13337642ae7641c56455a6d/models/ka-hy.tzf.gz",
+      "version": 10,
+      "sizeBytes": 36813389,
+      "languages": [
+        "ka",
+        "hy"
+      ]
+    }
+  ],
+  "locales": [
+    {
+      "id": "en",
+      "name": "English",
+      "englishName": "English",
+      "pack": "en-ru-uk",
+      "modelLang": "en"
+    },
+    {
+      "id": "zh",
+      "name": "中文（简体）",
+      "englishName": "Chinese",
+      "pack": "zh",
+      "modelLang": "zh-Hans"
+    },
+    {
+      "id": "zh-TW",
+      "name": "中文（繁體）",
+      "englishName": "Chinese (Taiwan)",
+      "pack": "zh",
+      "modelLang": "zh-Hant"
+    },
+    {
+      "id": "yue",
+      "name": "粵語",
+      "englishName": "Cantonese",
+      "pack": "yue",
+      "modelLang": "yue"
+    },
+    {
+      "id": "es",
+      "name": "Español",
+      "englishName": "Spanish",
+      "pack": "en-es-it-pt",
+      "modelLang": "es"
+    },
+    {
+      "id": "hi",
+      "name": "हिन्दी",
+      "englishName": "Hindi",
+      "pack": "hi-mr-ur",
+      "modelLang": "hi"
+    },
+    {
+      "id": "ar",
+      "name": "العربية",
+      "englishName": "Arabic",
+      "pack": "ar",
+      "modelLang": "ar"
+    },
+    {
+      "id": "pt",
+      "name": "Português",
+      "englishName": "Portuguese",
+      "pack": "en-es-it-pt",
+      "modelLang": "pt"
+    },
+    {
+      "id": "bn",
+      "name": "বাংলা",
+      "englishName": "Bangla",
+      "pack": "bn",
+      "modelLang": "bn"
+    },
+    {
+      "id": "ru",
+      "name": "Русский",
+      "englishName": "Russian",
+      "pack": "en-ru-uk",
+      "modelLang": "ru"
+    },
+    {
+      "id": "ja",
+      "name": "日本語",
+      "englishName": "Japanese",
+      "pack": "ja",
+      "modelLang": "ja"
+    },
+    {
+      "id": "fr",
+      "name": "Français",
+      "englishName": "French",
+      "pack": "fr-de",
+      "modelLang": "fr"
+    },
+    {
+      "id": "de",
+      "name": "Deutsch",
+      "englishName": "German",
+      "pack": "fr-de",
+      "modelLang": "de"
+    },
+    {
+      "id": "ur",
+      "name": "اردو",
+      "englishName": "Urdu",
+      "pack": "hi-mr-ur",
+      "modelLang": "ur"
+    },
+    {
+      "id": "id",
+      "name": "Bahasa Indonesia",
+      "englishName": "Indonesian",
+      "pack": "id-ms",
+      "modelLang": "id"
+    },
+    {
+      "id": "ms",
+      "name": "Bahasa Melayu",
+      "englishName": "Malay",
+      "pack": "id-ms",
+      "modelLang": "ms"
+    },
+    {
+      "id": "pa",
+      "name": "ਪੰਜਾਬੀ",
+      "englishName": "Punjabi",
+      "pack": "gu-bn-pa-si-or-as",
+      "modelLang": "pa"
+    },
+    {
+      "id": "mr",
+      "name": "मराठी",
+      "englishName": "Marathi",
+      "pack": "hi-mr-ur",
+      "modelLang": "mr"
+    },
+    {
+      "id": "te",
+      "name": "తెలుగు",
+      "englishName": "Telugu",
+      "pack": "ta-te-kn-ml",
+      "modelLang": "te"
+    },
+    {
+      "id": "ta",
+      "name": "தமிழ்",
+      "englishName": "Tamil",
+      "pack": "ta-te-kn-ml",
+      "modelLang": "ta"
+    },
+    {
+      "id": "kn",
+      "name": "ಕನ್ನಡ",
+      "englishName": "Kannada",
+      "pack": "ta-te-kn-ml",
+      "modelLang": "kn"
+    },
+    {
+      "id": "ml",
+      "name": "മലയാളം",
+      "englishName": "Malayalam",
+      "pack": "ta-te-kn-ml",
+      "modelLang": "ml"
+    },
+    {
+      "id": "gu",
+      "name": "ગુજરાતી",
+      "englishName": "Gujarati",
+      "pack": "gu-bn-pa-si-or-as",
+      "modelLang": "gu"
+    },
+    {
+      "id": "or",
+      "name": "ଓଡ଼ିଆ",
+      "englishName": "Odia",
+      "pack": "gu-bn-pa-si-or-as",
+      "modelLang": "or"
+    },
+    {
+      "id": "as",
+      "name": "অসমীয়া",
+      "englishName": "Assamese",
+      "pack": "gu-bn-pa-si-or-as",
+      "modelLang": "as"
+    },
+    {
+      "id": "si",
+      "name": "සිංහල",
+      "englishName": "Sinhala",
+      "pack": "gu-bn-pa-si-or-as",
+      "modelLang": "si"
+    },
+    {
+      "id": "tr",
+      "name": "Türkçe",
+      "englishName": "Turkish",
+      "pack": "tr-az",
+      "modelLang": "tr"
+    },
+    {
+      "id": "az",
+      "name": "Azərbaycan",
+      "englishName": "Azerbaijani",
+      "pack": "tr-az",
+      "modelLang": "az"
+    },
+    {
+      "id": "ko",
+      "name": "한국어",
+      "englishName": "Korean",
+      "pack": "ko",
+      "modelLang": "ko"
+    },
+    {
+      "id": "vi",
+      "name": "Tiếng Việt",
+      "englishName": "Vietnamese",
+      "pack": "vi",
+      "modelLang": "vi"
+    },
+    {
+      "id": "it",
+      "name": "Italiano",
+      "englishName": "Italian",
+      "pack": "en-es-it-pt",
+      "modelLang": "it"
+    },
+    {
+      "id": "fa",
+      "name": "فارسی",
+      "englishName": "Persian",
+      "pack": "fa",
+      "modelLang": "fa"
+    },
+    {
+      "id": "th",
+      "name": "ไทย",
+      "englishName": "Thai",
+      "pack": "th-lo",
+      "modelLang": "th"
+    },
+    {
+      "id": "lo",
+      "name": "ລາວ",
+      "englishName": "Lao",
+      "pack": "th-lo",
+      "modelLang": "lo"
+    },
+    {
+      "id": "my",
+      "name": "မြန်မာ",
+      "englishName": "Burmese",
+      "pack": "my",
+      "modelLang": "my"
+    },
+    {
+      "id": "km",
+      "name": "ខ្មែរ",
+      "englishName": "Khmer",
+      "pack": "en-km",
+      "modelLang": "km"
+    },
+    {
+      "id": "am",
+      "name": "አማርኛ",
+      "englishName": "Amharic",
+      "pack": "am",
+      "modelLang": "am"
+    },
+    {
+      "id": "pl",
+      "name": "Polski",
+      "englishName": "Polish",
+      "pack": "pl-cs-sk",
+      "modelLang": "pl"
+    },
+    {
+      "id": "uk",
+      "name": "Українська",
+      "englishName": "Ukrainian",
+      "pack": "en-ru-uk",
+      "modelLang": "uk"
+    },
+    {
+      "id": "cs",
+      "name": "Čeština",
+      "englishName": "Czech",
+      "pack": "pl-cs-sk",
+      "modelLang": "cs"
+    },
+    {
+      "id": "sk",
+      "name": "Slovenčina",
+      "englishName": "Slovak",
+      "pack": "pl-cs-sk",
+      "modelLang": "sk"
+    },
+    {
+      "id": "ro",
+      "name": "Română",
+      "englishName": "Romanian",
+      "pack": "ro-sq",
+      "modelLang": "ro"
+    },
+    {
+      "id": "sq",
+      "name": "Shqip",
+      "englishName": "Albanian",
+      "pack": "ro-sq",
+      "modelLang": "sq"
+    },
+    {
+      "id": "nl",
+      "name": "Nederlands",
+      "englishName": "Dutch",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "nl"
+    },
+    {
+      "id": "af",
+      "name": "Afrikaans",
+      "englishName": "Afrikaans",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "af"
+    },
+    {
+      "id": "sv",
+      "name": "Svenska",
+      "englishName": "Swedish",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "sv"
+    },
+    {
+      "id": "da",
+      "name": "Dansk",
+      "englishName": "Danish",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "da"
+    },
+    {
+      "id": "nb",
+      "name": "Norsk bokmål",
+      "englishName": "Norwegian Bokmål",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "no-Bokmål"
+    },
+    {
+      "id": "nn",
+      "name": "Norsk nynorsk",
+      "englishName": "Norwegian Nynorsk",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "no-Nynorsk"
+    },
+    {
+      "id": "is",
+      "name": "Íslenska",
+      "englishName": "Icelandic",
+      "pack": "nl-sv-no-da-is-af",
+      "modelLang": "is"
+    },
+    {
+      "id": "fi",
+      "name": "Suomi",
+      "englishName": "Finnish",
+      "pack": "hu-fi-et",
+      "modelLang": "fi"
+    },
+    {
+      "id": "et",
+      "name": "Eesti",
+      "englishName": "Estonian",
+      "pack": "hu-fi-et",
+      "modelLang": "et"
+    },
+    {
+      "id": "lv",
+      "name": "Latviešu",
+      "englishName": "Latvian",
+      "pack": "lt-lv",
+      "modelLang": "lv"
+    },
+    {
+      "id": "lt",
+      "name": "Lietuvių",
+      "englishName": "Lithuanian",
+      "pack": "lt-lv",
+      "modelLang": "lt"
+    },
+    {
+      "id": "hu",
+      "name": "Magyar",
+      "englishName": "Hungarian",
+      "pack": "hu-fi-et",
+      "modelLang": "hu"
+    },
+    {
+      "id": "el",
+      "name": "Ελληνικά",
+      "englishName": "Greek",
+      "pack": "el",
+      "modelLang": "el"
+    },
+    {
+      "id": "bg",
+      "name": "Български",
+      "englishName": "Bulgarian",
+      "pack": "bg-sr-hr-bs-sl-mk",
+      "modelLang": "bg"
+    },
+    {
+      "id": "sr",
+      "name": "Српски",
+      "englishName": "Serbian",
+      "pack": "bg-sr-hr-bs-sl-mk",
+      "modelLang": "sr"
+    },
+    {
+      "id": "hr",
+      "name": "Hrvatski",
+      "englishName": "Croatian",
+      "pack": "bg-sr-hr-bs-sl-mk",
+      "modelLang": "hr"
+    },
+    {
+      "id": "bs",
+      "name": "Bosanski",
+      "englishName": "Bosnian",
+      "pack": "bg-sr-hr-bs-sl-mk",
+      "modelLang": "bs"
+    },
+    {
+      "id": "sl",
+      "name": "Slovenščina",
+      "englishName": "Slovenian",
+      "pack": "bg-sr-hr-bs-sl-mk",
+      "modelLang": "sl"
+    },
+    {
+      "id": "mk",
+      "name": "Македонски",
+      "englishName": "Macedonian",
+      "pack": "bg-sr-hr-bs-sl-mk",
+      "modelLang": "mk"
+    },
+    {
+      "id": "be",
+      "name": "Беларуская",
+      "englishName": "Belarusian",
+      "pack": "be",
+      "modelLang": "be"
+    },
+    {
+      "id": "he",
+      "name": "עברית",
+      "englishName": "Hebrew",
+      "pack": "he",
+      "modelLang": "he"
+    },
+    {
+      "id": "hy",
+      "name": "Հայերեն",
+      "englishName": "Armenian",
+      "pack": "ka-hy",
+      "modelLang": "hy"
+    },
+    {
+      "id": "ka",
+      "name": "ქართული",
+      "englishName": "Georgian",
+      "pack": "ka-hy",
+      "modelLang": "ka"
+    },
+    {
+      "id": "kk",
+      "name": "Қазақша",
+      "englishName": "Kazakh",
+      "pack": "kk-ky",
+      "modelLang": "kk"
+    },
+    {
+      "id": "ky",
+      "name": "Кыргызча",
+      "englishName": "Kyrgyz",
+      "pack": "kk-ky",
+      "modelLang": "ky"
+    },
+    {
+      "id": "uz",
+      "name": "Oʻzbekcha",
+      "englishName": "Uzbek",
+      "pack": "uz",
+      "modelLang": "uz-Latn"
+    },
+    {
+      "id": "tg",
+      "name": "Тоҷикӣ",
+      "englishName": "Tajik",
+      "pack": "tg",
+      "modelLang": "tg"
+    },
+    {
+      "id": "tk",
+      "name": "Türkmençe",
+      "englishName": "Turkmen",
+      "pack": "tk",
+      "modelLang": "tk"
+    },
+    {
+      "id": "tt",
+      "name": "Татарча",
+      "englishName": "Tatar",
+      "pack": "tt-ba",
+      "modelLang": "tt"
+    },
+    {
+      "id": "ba",
+      "name": "Башҡортса",
+      "englishName": "Bashkir",
+      "pack": "tt-ba",
+      "modelLang": "ba"
+    },
+    {
+      "id": "mn",
+      "name": "Монгол",
+      "englishName": "Mongolian",
+      "pack": "mn",
+      "modelLang": "mn"
+    },
+    {
+      "id": "ku",
+      "name": "Kurdî",
+      "englishName": "Kurdish",
+      "pack": "ku",
+      "modelLang": "ku-Kurmanji"
+    },
+    {
+      "id": "ckb",
+      "name": "کوردی",
+      "englishName": "Central Kurdish",
+      "pack": "ku",
+      "modelLang": "ku-Sorani"
+    }
+  ]
+}

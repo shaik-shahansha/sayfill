@@ -1,0 +1,22 @@
+# Android / Gradle
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Rust
+core/target/
+
+# Keystores and local signing
+*.jks
+*.keystore
+keystore.properties
+keystore/
+
+# Local release staging (signed APK/AAB outputs)
+release/
