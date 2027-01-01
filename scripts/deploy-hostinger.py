@@ -41,7 +41,9 @@ SITE_FILES = [
     "playground.js",
     "freeflow.js",
     "dist/sayfill.js",
+    "favicon.ico",
     "assets/og-image.jpg",
+    "assets/apple-touch-icon.png",
     "assets/shahansha.jpg",
     "robots.txt",
     "sitemap.xml",
@@ -54,6 +56,8 @@ HTACCESS = (
     b"RewriteEngine On\n"
     b"RewriteCond %{HTTP_HOST} ^www\\.sayfill\\.com$ [NC]\n"
     b"RewriteRule ^ https://sayfill.com%{REQUEST_URI} [L,R=301,QSA]\n"
+    b"RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?] [NC]\n"
+    b"RewriteRule ^index\\.html$ https://sayfill.com/ [R=301,L,QSA]\n"
 )
 
 

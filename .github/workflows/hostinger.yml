@@ -87,6 +87,8 @@ jobs:
           check_page "https://sayfill.com/cookies.html" '<link rel="canonical" href="https://sayfill.com/cookies.html">' /tmp/sayfill-cookies.html
           grep -qF 'id="cookieNotice"' /tmp/sayfill-home.html
           check_page "https://sayfill.com/robots.txt" 'Sitemap: https://sayfill.com/sitemap.xml' /tmp/sayfill-robots.txt
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/favicon.ico
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/apple-touch-icon.png
 
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/dist/sayfill.js
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-image.jpg
