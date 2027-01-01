@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-086c55.svg)](LICENSE)
 [![Website](https://img.shields.io/badge/website-sayfill.com-086c55.svg)](https://sayfill.com/)
 
-Sayfill adds a microphone to ordinary text fields and writes what you say into them. It works with the browser Web Speech API by default, or with the optional offline TinyASR engine, and offers 70+ language choices. Fill one field at a time, move through a form in guided mode, or fill several fields from a single spoken sentence.
+Sayfill adds a microphone to ordinary text fields and writes what you say into them. It works with the browser Web Speech API by default, or with the optional offline TinyASR engine, and offers 70+ language choices. Fill one field at a time, move through a form in guided mode, fill several fields from a short sentence, or fill a whole form from one natural sentence with whole-form free-flow mode (rules, local small model, or browser built-in AI).
 
 [Live demo](https://sayfill.com/demo.html) · [Playground](https://sayfill.com/playground.html) · [Documentation](https://sayfill.com/docs.html) · [Website](https://sayfill.com/)
 
@@ -18,7 +18,7 @@ By [Shahansha Shaik](https://shahansha.com) · [LinkedIn](https://www.linkedin.c
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js"
-  integrity="sha384-lYAhXner3NvfNK6DhLH0a8a4AKF5enGgZ78T376MtZtZ45I6Ef1ZRGoPfUejI7H6"
+  integrity="sha384-k8hCczgmAuCP71aRqZApqxCh7uWUvwHuyqdvz1gn8LFvfBX7+uVm9BAw0Vo2U9Xi"
   crossorigin="anonymous" defer></script>
 ```
 
@@ -50,7 +50,7 @@ Configure it with data attributes:
 
 | Option | Values | Notes |
 | --- | --- | --- |
-| `fillMode` | `field` (default), `guided`, `labels` | Dictate one field; auto-advance after pauses; or fill several fields from one sentence such as "name Asha city Pune subject admission" |
+| `fillMode` | `field` (default), `guided`, `labels`, `form` | Dictate one field; auto-advance after pauses; fill fields by spoken name; or fill a whole form from one free-flow sentence |
 | `engine` | `browser` (default), `tinyasr`, `auto` | Browser Web Speech API; on-device TinyASR WASM; or browser with TinyASR fallback |
 | `languages` | `en,hi,te,...` | Limit the languages shown in the picker |
 | `showLanguagePicker` | `true` (default) | Show the language selector next to the microphone |
@@ -58,7 +58,7 @@ Configure it with data attributes:
 | `types` | All supported types | Restrict to field types: `text`, `search`, `email`, `tel`, `url`, `textarea`, `contenteditable` |
 | `exclude` | None | CSS selector for fields or containers to skip |
 
-Restrict via script attributes too: `data-sayfill-selector="#contact input" data-sayfill-types="email,tel" data-sayfill-exclude=".no-voice"`. Other script attributes: `data-sayfill-lang`, `data-sayfill-languages`, `data-sayfill-mode`, `data-sayfill-engine`, `data-sayfill-picker="false"`, `data-sayfill-pause-ms`, and `data-sayfill-observe="false"`. Add `data-sayfill-ignore` to an individual field to exclude it.
+Restrict via script attributes too: `data-sayfill-selector="#contact input" data-sayfill-types="email,tel" data-sayfill-exclude=".no-voice"`. Other script attributes: `data-sayfill-lang`, `data-sayfill-languages`, `data-sayfill-mode`, `data-sayfill-engine`, `data-sayfill-picker="false"`, `data-sayfill-pause-ms`, `data-sayfill-observe="false"`, and for whole-form mode: `data-sayfill-extract`, `data-sayfill-model`, `data-sayfill-model-host`, `data-sayfill-model-dtype`. Add `data-sayfill-ignore` to an individual field to exclude it.
 
 Or configure it from JavaScript:
 
@@ -79,6 +79,16 @@ See the [documentation](https://sayfill.com/docs.html) for all options, callback
 - **field** — dictate into the focused field. Moving focus to another eligible field moves the microphone there.
 - **guided** — after a pause, advance to the next empty field in the same form.
 - **labels** — fill multiple fields from one spoken sentence by field name. Say, for example, "name Asha city Pune subject admission".
+- **form** — fill the whole form from one natural sentence. Focus a field, tap the microphone, speak, then tap stop. Choose the extractor with `data-sayfill-extract`: `rules` (default, deterministic and offline), `local` (Transformers.js small model in the browser), or `builtin` (Chrome/Edge built-in LanguageModel).
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js"
+  data-sayfill-mode="form"
+  data-sayfill-extract="rules"
+  defer></script>
+```
+
+For `local`, optionally set `data-sayfill-model`, `data-sayfill-model-host` (for example `https://www.modelscope.cn/models/`), and `data-sayfill-model-dtype="q4"`. For `builtin`, enable the Prompt API in Chrome/Edge; see the Playground for exact steps.
 
 ## Speech engines
 

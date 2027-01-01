@@ -138,6 +138,7 @@
         <h2>One sentence. The whole form.</h2>
         <p class="muted">Paste or speak one sentence and compare deterministic rules, a local Transformers.js model, and the browser built-in LanguageModel. Nothing is sent to a server.</p>
         <label for="expTranscript" class="pg-field-label">Sentence to extract</label>
+        <p class="pg-note">Click inside the sentence box and use the Sayfill microphone to speak the sentence, or type/paste it.</p>
         <textarea id="expTranscript" class="pg-transcript" rows="3">My name is Ramesh Kumar, I live in Bangalore, my phone number is 9876543210, and I want to apply for a new connection.</textarea>
         <form id="expForm" autocomplete="on">
           <div class="pg-exp-form">
@@ -208,7 +209,7 @@
         <section class="panel pg-card-code">
           <span class="pg-step">STEP 3 · USE IT IN YOUR APP</span>
           <div class="pg-code-head"><h3>Developer script tag</h3><button class="copy" type="button" data-copy="pgExpDevScript">Copy</button></div>
-          <p class="muted">The real v0.4.0 widget tag for the settings chosen in Simple. The selected extraction method is noted in a comment; core free-flow script support is next.</p>
+          <p class="muted">The real v0.4.0 widget tag, updated with <code>data-sayfill-mode="form"</code> and your selected extraction method. Focus a field, speak the whole sentence, then tap ■ to fill the form.</p>
           <div class="codebox pg-codebox"><pre id="pgExpDevScript">&lt;script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js" defer&gt;&lt;/script&gt;</pre></div>
           <p id="pgExpSelection" class="pg-note"></p>
         </section>

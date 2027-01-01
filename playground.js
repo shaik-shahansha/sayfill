@@ -2,7 +2,7 @@
   'use strict';
 
   const VERSION = '0.4.0';
-  const SRI = 'sha384-lYAhXner3NvfNK6DhLH0a8a4AKF5enGgZ78T376MtZtZ45I6Ef1ZRGoPfUejI7H6';
+  const SRI = 'sha384-k8hCczgmAuCP71aRqZApqxCh7uWUvwHuyqdvz1gn8LFvfBX7+uVm9BAw0Vo2U9Xi';
   const $ = id => document.getElementById(id);
   const API = window.Sayfill;
   let activeTab = 'simple';
@@ -127,14 +127,24 @@
     return engine === 'tinyasr' ? 'TinyASR offline (downloads model on first use)' : engine === 'auto' ? 'Auto: browser speech, fallback TinyASR offline' : 'Browser Web Speech API (default)';
   }
 
-  function buildAttrs(cfg) {
+  function buildAttrs(cfg, opts) {
     const attrs = [];
-    if (cfg.mode !== 'field') attrs.push(attrLine('data-sayfill-mode', cfg.mode));
+    const options = opts || {};
+    const mode = options.mode || cfg.mode;
+    if (mode !== 'field') attrs.push(attrLine('data-sayfill-mode', mode));
+    if (options.formExtract) {
+      attrs.push(attrLine('data-sayfill-extract', options.formExtract));
+      if (options.formExtract === 'local') {
+        attrs.push(attrLine('data-sayfill-model', options.model));
+        attrs.push(attrLine('data-sayfill-model-host', options.modelHost));
+        attrs.push(attrLine('data-sayfill-model-dtype', 'q4'));
+      }
+    }
     if (cfg.engine !== 'browser') attrs.push(attrLine('data-sayfill-engine', cfg.engine));
     if (cfg.languages) attrs.push(attrLine('data-sayfill-languages', cfg.languages.join(',')));
     if (cfg.language) attrs.push(attrLine('data-sayfill-lang', cfg.language));
     if (!cfg.showPicker) attrs.push(attrLine('data-sayfill-picker', 'false'));
-    if (cfg.pauseMs !== 2000) attrs.push(attrLine('data-sayfill-pause-ms', String(cfg.pauseMs)));
+    if (mode !== 'form' && cfg.pauseMs !== 2000) attrs.push(attrLine('data-sayfill-pause-ms', String(cfg.pauseMs)));
     if (!cfg.observe) attrs.push(attrLine('data-sayfill-observe', 'false'));
     if (cfg.selector) attrs.push(attrLine('data-sayfill-selector', cfg.selector));
     if (cfg.exclude) attrs.push(attrLine('data-sayfill-exclude', cfg.exclude));
@@ -142,13 +152,13 @@
     return attrs;
   }
 
-  function buildScriptTag(cfg, comment) {
+  function buildScriptTag(cfg, comment, opts) {
     const lines = [];
     if (comment) lines.push(`<!-- ${comment.replace(/--/g, '-')} -->`);
     lines.push(`<script src="https://cdn.jsdelivr.net/npm/sayfill@${VERSION}/dist/sayfill.js"`);
     lines.push(`  integrity="${SRI}"`);
     lines.push('  crossorigin="anonymous"');
-    for (const attr of buildAttrs(cfg)) lines.push(`  ${attr}`);
+    for (const attr of buildAttrs(cfg, opts)) lines.push(`  ${attr}`);
     lines.push('  defer></script>');
     return lines.join('\n');
   }
@@ -301,7 +311,7 @@
     });
   }
 
-  // ---------- Experimental tab ----------
+  // ---------- Advanced - experimental tab ----------
   const expForm = $('expForm');
   const expFields = () => [...expForm.querySelectorAll('input, textarea, select')];
   const expTranscript = () => $('expTranscript').value.trim();
@@ -330,11 +340,17 @@
   }
 
   function updateExpDevScript() {
-    if (!activeTab && !$('pgExpDevScript')) return;
+    if (!$('pgExpDevScript')) return;
     const cfg = readConfig();
     if (!cfg || !cfg.valid) return;
-    $('pgExpDevScript').textContent = buildScriptTag(cfg, `Advanced - experimental selection: ${expSelectedMethodText} - preview in Playground; core Sayfill free-flow script support is coming next`);
-    $('pgExpSelection').textContent = `Selected method in Advanced - experimental: ${expSelectedMethodText}. The script tag above is the real v0.4.0 widget settings; whole-form extraction currently runs only in this Playground.`;
+    const extract = expMethod === 'local' ? 'local' : expMethod === 'builtin' ? 'builtin' : 'rules';
+    const opts = { mode: 'form', formExtract: extract };
+    if (extract === 'local') {
+      opts.model = $('expModelId').value.trim() || $('expModelSelect').value;
+      opts.modelHost = $('expModelHost').value.trim() || 'https://www.modelscope.cn/models/';
+    }
+    $('pgExpDevScript').textContent = buildScriptTag(cfg, `Advanced - experimental selection: ${expSelectedMethodText}`, opts);
+    $('pgExpSelection').textContent = `Selected in Advanced - experimental: ${expSelectedMethodText}. The script tag above works with Sayfill v0.4.0 — focus a field, speak the whole sentence, then tap ■ to fill the form.`;
   }
 
   function showMethodPane(method) {
@@ -412,6 +428,10 @@ Reply with raw JSON only, no markdown and no explanation.`;
         value = option ? option.value : '';
       }
       if (el.type === 'tel' && value) value = value.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+      if (el.type === 'email' && value) {
+        if (/\s+at\s+|\s+dot\s+/i.test(value)) value = value.replace(/\s+at\s+/i, '@').replace(/\s+dot\s+/gi, '.').replace(/\s+/g, '');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) value = '';
+      }
       if (value) {
         window.SayfillFreeflow.setValue(el, value);
         filled[el.id] = value;
@@ -434,6 +454,10 @@ Reply with raw JSON only, no markdown and no explanation.`;
   }
 
   function bindExperimentalTab() {
+    const sampleTranscript = $('expTranscript').value;
+    $('expTranscript').addEventListener('focus', () => {
+      if ($('expTranscript').value === sampleTranscript) $('expTranscript').select();
+    });
     document.querySelectorAll('[data-method-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
         const method = tab.dataset.methodTab;
@@ -448,9 +472,10 @@ Reply with raw JSON only, no markdown and no explanation.`;
       $('expModelId').value = event.target.value;
       selectExpMethod('local', `Transformers.js local model (${event.target.value.split('/').pop()})`);
     });
-    $('expModelId').addEventListener('change', () => {
+    $('expModelId').addEventListener('input', () => {
       selectExpMethod('local', `Transformers.js local model (${($('expModelId').value || '').split('/').pop()})`);
     });
+    $('expModelHost').addEventListener('input', updateExpDevScript);
 
     $('expRunRules').addEventListener('click', () => {
       resetExpForm();
@@ -718,7 +743,13 @@ Reply with raw JSON only, no markdown and no explanation.`;
       const cfg = readConfig();
       if (cfg.valid) initWidget(cfg);
     } else if (API) {
-      API.destroy();
+      const cfg = readConfig();
+      const opts = { selector: '#expTranscript', fillMode: 'field', engine: cfg.valid ? cfg.engine : 'browser', showLanguagePicker: true, observe: false };
+      if (cfg.valid) {
+        if (cfg.language) opts.language = cfg.language;
+        if (cfg.languages) opts.languages = cfg.languages;
+      }
+      try { API.init(opts); } catch (err) { console.error(err); }
     }
     updateExpDevScript();
   }
