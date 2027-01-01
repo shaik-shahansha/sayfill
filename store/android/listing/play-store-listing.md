@@ -128,14 +128,14 @@ Android 8.0+.
 
 Use this order when uploading. Do not add misleading overlay text; the screens are real release-build captures on Android 15.
 
-1. `01-setup.png` — **“Ready in three steps.”** General tab setup card: microphone allowed, keyboard enabled, Sayfill set as default keyboard, and Spanish pack ready offline.
+1. `01-setup.png` — **“Ready in three steps.”** General tab setup card: microphone allowed, keyboard enabled, Sayfill set as default keyboard, and English pack ready offline.
 2. `02-keyboard-layout.png` — **“Voice or QWERTY + swipe. System, Light or Dark.”** Keyboard layout and Theme selectors (Voice and System selected by default), with privacy card.
-3. `03-dictate.png` — **“Try it in the Dictate tab.”** Dedicated in-app test pad with language chip, Start speaking, and Share / Save note / Clear.
-4. `04-voice.png` — **“Tap to speak, or switch to keys.”** Voice panel in Android Settings search with language chip, Share, keyboard switch, theme toggle and Undo / Select all / Space / Backspace / Search.
-5. `05-qwerty-swipe.png` — **“Built-in QWERTY with swipe typing.”** QWERTY panel in Android Settings search; the word “thanks” was swipe-typed on the release build (status “Swipe typed · Spanish”), with Select all, Voice and theme toggle.
-6. `06-languages.png` — **“75+ languages, honest pack sizes.”** Searchable language list; Spanish selected, other languages show download size.
-7. `07-notes.png` — **“Text-only notes, off by default.”** Notes tab with a saved test-pad note and Share / Copy / Delete plus Share all / Clear all.
-8. `08-dark-theme.png` — **“Dark theme included.”** Dark-mode Dictate tab and dark QWERTY keyboard with “hello thanks” swipe-typed; the keyboard header has a quick theme toggle.
+3. `03-dictate.png` — **“Try it in the Dictate tab.”** Dedicated in-app test pad with sample text “Book a table for six thirty tonight. Ask for a quiet corner.”, language chip, Start speaking, and Share / Save note / Clear.
+4. `04-voice.png` — **“Tap to speak in any chat.”** Voice panel open in the Messages app while chatting with Maya: incoming message above the compose field, Tap to speak, English language chip, Share, keyboard switch, theme toggle and Undo / Select all / Space / Backspace / Enter.
+5. `05-qwerty-swipe.png` — **“Built-in QWERTY + swipe.”** QWERTY panel in the same chat with the reply “Yes please book a table for six thirty. See you there.” drafted in the message field; Select all, Voice and theme toggle in the header.
+6. `06-languages.png` — **“75+ languages, downloaded first.”** Searchable language list with English selected and downloaded packs (English, Spanish, Hindi, Portuguese, Russian) sorted first.
+7. `07-notes.png` — **“Text-only notes, off by default.”** Notes tab with a saved note “Book a table for six thirty tonight. Ask for a quiet corner.” and Share / Copy / Delete plus Share all / Clear all.
+8. `08-dark-theme.png` — **“Dark theme included.”** Dark-mode Dictate tab and dark QWERTY keyboard with “Book a table for six thirty tonight. Ask for a quiet corner.” typed; the keyboard header has a quick theme toggle.
 
 ### Video script (optional, 30–45 s)
 

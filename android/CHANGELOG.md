@@ -42,7 +42,7 @@ All notable changes to the Android app are listed here. The web widget, Chrome e
 ### Release and documentation
 - Android 8.0+ (minSdk 26), targetSdk 36; direct boot not required; only `RECORD_AUDIO` and `INTERNET` permissions; cleartext HTTP disabled.
 - Signed release APK and AAB produced with a local upload key (keystore and passwords are gitignored and must be backed up by the maintainer).
-- Public `mobile.html` landing page, `privacy.html` policy, sitemap and deploy update; store listing, Data Safety, content rating, SEO, refreshed screenshots, icon and feature graphic prepared under `store/android/`.
+- Public `mobile.html` landing page, `privacy.html` policy, sitemap and deploy update; store listing, Data Safety, content rating, SEO, refreshed screenshots, icon and feature graphic prepared under `store/android/`. Screenshots now show realistic chat-app use (voice panel ready to reply and built-in QWERTY with a drafted message), natural sample text in Dictate/Notes, downloaded-first Languages, and dark theme.
 - Third-party notices bundled in the app for TinyASR (Apache-2.0), Rust/JNI dependencies, and the swipe dictionary (Voice Keyboard/FrequencyWords, CC BY-SA 4.0).
 
 ### Known limits
