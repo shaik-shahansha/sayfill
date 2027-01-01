@@ -9,6 +9,10 @@ on:
       - "playground.html"
       - "docs.html"
       - "roadmap.html"
+      - "privacy.html"
+      - "terms.html"
+      - "ai-disclaimer.html"
+      - "cookies.html"
       - "site.css"
       - "site.js"
       - "demo.js"
@@ -77,6 +81,11 @@ jobs:
           check_page "https://sayfill.com/playground.html" '<link rel="canonical" href="https://sayfill.com/playground.html">' /tmp/sayfill-playground.html
           check_page "https://sayfill.com/docs.html" '<link rel="canonical" href="https://sayfill.com/docs.html">' /tmp/sayfill-docs.html
           check_page "https://sayfill.com/roadmap.html" '<link rel="canonical" href="https://sayfill.com/roadmap.html">' /tmp/sayfill-roadmap.html
+          check_page "https://sayfill.com/privacy.html" '<link rel="canonical" href="https://sayfill.com/privacy.html">' /tmp/sayfill-privacy.html
+          check_page "https://sayfill.com/terms.html" '<link rel="canonical" href="https://sayfill.com/terms.html">' /tmp/sayfill-terms.html
+          check_page "https://sayfill.com/ai-disclaimer.html" '<link rel="canonical" href="https://sayfill.com/ai-disclaimer.html">' /tmp/sayfill-ai.html
+          check_page "https://sayfill.com/cookies.html" '<link rel="canonical" href="https://sayfill.com/cookies.html">' /tmp/sayfill-cookies.html
+          grep -qF 'id="cookieNotice"' /tmp/sayfill-home.html
           check_page "https://sayfill.com/robots.txt" 'Sitemap: https://sayfill.com/sitemap.xml' /tmp/sayfill-robots.txt
 
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/dist/sayfill.js

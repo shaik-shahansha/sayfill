@@ -19,6 +19,10 @@ PAGES = {
     "playground.html": "https://sayfill.com/playground.html",
     "docs.html": "https://sayfill.com/docs.html",
     "roadmap.html": "https://sayfill.com/roadmap.html",
+    "privacy.html": "https://sayfill.com/privacy.html",
+    "terms.html": "https://sayfill.com/terms.html",
+    "ai-disclaimer.html": "https://sayfill.com/ai-disclaimer.html",
+    "cookies.html": "https://sayfill.com/cookies.html",
 }
 
 SITE_FILES = [
@@ -27,6 +31,10 @@ SITE_FILES = [
     "playground.html",
     "docs.html",
     "roadmap.html",
+    "privacy.html",
+    "terms.html",
+    "ai-disclaimer.html",
+    "cookies.html",
     "site.css",
     "site.js",
     "demo.js",
