@@ -7,7 +7,7 @@ test('mobile landing page has SEO metadata, structured data and working assets',
   const html=read('mobile.html');
   assert.ok(html.includes('<link rel="canonical" href="https://sayfill.com/mobile.html">'));
   assert.ok(html.includes('<meta property="og:url" content="https://sayfill.com/mobile.html">'));
-  assert.ok(html.includes('<meta property="og:image" content="https://sayfill.com/assets/og-mobile.jpg">'));
+  assert.ok(html.includes('<meta property="og:image" content="https://sayfill.com/assets/og-mobile.jpg?v=2">'));
   assert.ok(html.includes('<meta property="og:image:width" content="1200">')&&html.includes('<meta property="og:image:height" content="630">'));
   assert.ok(!/name="robots"[^>]*noindex/i.test(html));
   const title=html.match(/<title>([^<]+)<\/title>/)[1],desc=html.match(/<meta name="description" content="([^"]+)"/)[1];
@@ -25,7 +25,8 @@ test('mobile landing page has SEO metadata, structured data and working assets',
   const faq=graph.find(x=>x['@type']==='FAQPage');
   assert.ok(faq.mainEntity.length>=5);
   for(const [,src] of html.matchAll(/<img[^>]+src="([^"]+)"/g)){
-    assert.ok(fs.existsSync(path.join(root,src)),'missing image '+src);
+    const file=src.split('?')[0];
+    assert.ok(fs.existsSync(path.join(root,file)),'missing image '+file);
   }
   assert.ok(html.includes('Built-in QWERTY, English swipe dictionary'));
   assert.ok(html.includes('sayfill-keyboard-dictate.png'));

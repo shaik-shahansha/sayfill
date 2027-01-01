@@ -27,7 +27,7 @@ PAGES = {
 }
 
 PAGE_OG_IMAGES = {
-    "mobile.html": "https://sayfill.com/assets/og-mobile.jpg",
+    "mobile.html": "https://sayfill.com/assets/og-mobile.jpg?v=2",
 }
 
 SITE_FILES = [
