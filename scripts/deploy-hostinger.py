@@ -16,6 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {
     "index.html": "https://sayfill.com/",
     "demo.html": "https://sayfill.com/demo.html",
+    "playground.html": "https://sayfill.com/playground.html",
     "docs.html": "https://sayfill.com/docs.html",
     "roadmap.html": "https://sayfill.com/roadmap.html",
 }
@@ -23,11 +24,14 @@ PAGES = {
 SITE_FILES = [
     "index.html",
     "demo.html",
+    "playground.html",
     "docs.html",
     "roadmap.html",
     "site.css",
     "site.js",
     "demo.js",
+    "playground.js",
+    "freeflow.js",
     "dist/sayfill.js",
     "assets/og-image.jpg",
     "assets/shahansha.jpg",

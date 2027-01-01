@@ -8,7 +8,7 @@
 
 Sayfill adds a microphone to ordinary text fields and writes what you say into them. It works with the browser Web Speech API by default, or with the optional offline TinyASR engine, and offers 70+ language choices. Fill one field at a time, move through a form in guided mode, or fill several fields from a single spoken sentence.
 
-[Live demo](https://sayfill.com/demo.html) · [Documentation](https://sayfill.com/docs.html) · [Website](https://sayfill.com/)
+[Live demo](https://sayfill.com/demo.html) · [Playground](https://sayfill.com/playground.html) · [Documentation](https://sayfill.com/docs.html) · [Website](https://sayfill.com/)
 
 By [Shahansha Shaik](https://shahansha.com) · [LinkedIn](https://www.linkedin.com/in/shahansha) · [GitHub](https://github.com/shaik-shahansha)
 
@@ -17,8 +17,8 @@ By [Shahansha Shaik](https://shahansha.com) · [LinkedIn](https://www.linkedin.c
 ### CDN (recommended)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/sayfill@0.2.0/dist/sayfill.js"
-  integrity="sha384-vahZ6HDHzvc/38vwiblHjc/OBcr4HBWwHkLCVtRMva91E3fPd2wJRtWThKiW08pJ"
+<script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js"
+  integrity="sha384-lYAhXner3NvfNK6DhLH0a8a4AKF5enGgZ78T376MtZtZ45I6Ef1ZRGoPfUejI7H6"
   crossorigin="anonymous" defer></script>
 ```
 
@@ -41,7 +41,7 @@ Sayfill auto-initializes and attaches its microphone to eligible text fields whe
 Configure it with data attributes:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/sayfill@0.2.0/dist/sayfill.js"
+<script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js"
   data-sayfill-mode="labels"
   data-sayfill-engine="tinyasr"
   data-sayfill-languages="en,es,hi"
@@ -54,11 +54,11 @@ Configure it with data attributes:
 | `engine` | `browser` (default), `tinyasr`, `auto` | Browser Web Speech API; on-device TinyASR WASM; or browser with TinyASR fallback |
 | `languages` | `en,hi,te,...` | Limit the languages shown in the picker |
 | `showLanguagePicker` | `true` (default) | Show the language selector next to the microphone |
-| `selector` | All supported fields | CSS selector to enable specific fields or form containers |
+| `selector` | All supported fields | CSS selector matching the fields to enable (not the form container) |
 | `types` | All supported types | Restrict to field types: `text`, `search`, `email`, `tel`, `url`, `textarea`, `contenteditable` |
 | `exclude` | None | CSS selector for fields or containers to skip |
 
-Restrict via script attributes too: `data-sayfill-selector="#contact input" data-sayfill-types="email,tel" data-sayfill-exclude=".no-voice"`. Add `data-sayfill-ignore` to an individual field to exclude it.
+Restrict via script attributes too: `data-sayfill-selector="#contact input" data-sayfill-types="email,tel" data-sayfill-exclude=".no-voice"`. Other script attributes: `data-sayfill-lang`, `data-sayfill-languages`, `data-sayfill-mode`, `data-sayfill-engine`, `data-sayfill-picker="false"`, `data-sayfill-pause-ms`, and `data-sayfill-observe="false"`. Add `data-sayfill-ignore` to an individual field to exclude it.
 
 Or configure it from JavaScript:
 

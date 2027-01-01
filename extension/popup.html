@@ -15,7 +15,7 @@
       <label class="toggle"><input type="checkbox" id="pauseSite"><span>Pause Sayfill on this site</span></label>
       <label class="sub-field">Only these fields on this site (optional CSS selector)<input type="text" id="siteSelector" placeholder="#email, .contact-form input[type=tel]" spellcheck="false" autocomplete="off"></label>
     </div>
-    <label>Speech engine<select id="engine"><option value="browser">Browser Web Speech API (default)</option><option value="tinyasr">TinyASR offline (downloads model on first use)</option></select></label>
+    <label>Speech engine<select id="engine"><option value="browser">Browser Web Speech API (default)</option><option value="tinyasr">TinyASR offline (downloads model on first use)</option><option value="auto">Auto: browser speech, fallback TinyASR offline</option></select></label>
     <label>Fill mode<select id="fillMode"><option value="field">One field at a time</option><option value="guided">Guided: next field after a pause</option><option value="labels">One sentence: "name Asha city Pune"</option></select></label>
     <details class="fields-box" id="fieldsBox"><summary>Fields to enable <span id="typeCount"></span></summary><div id="fieldTypes" class="type-list" role="group" aria-label="Field types"></div><p class="hint">Field types apply on every website. The site selector above can further limit fields on the current site.</p></details>
     <label class="toggle"><input type="checkbox" id="showLanguagePicker" checked><span>Show language picker on the page</span></label>
@@ -26,7 +26,7 @@
     <p id="status" class="status" role="status">Active on every page.</p>
     <p class="note">Pick the languages you use. They are saved for every website; the microphone picker only shows them. The offline engine downloads its language model on first use and caches it per website.</p>
   </main>
-  <footer><a href="https://sayfill.com/docs.html#extension" target="_blank" rel="noopener">Documentation ↗</a><span>v0.2.0</span></footer>
+  <footer><a href="https://sayfill.com/docs.html#extension" target="_blank" rel="noopener">Documentation ↗</a><span>v0.4.0</span></footer>
   <script src="popup-pre.js"></script>
   <script src="sayfill.js"></script>
   <script src="popup.js"></script>

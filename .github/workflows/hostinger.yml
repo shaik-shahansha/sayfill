@@ -6,11 +6,14 @@ on:
     paths:
       - "index.html"
       - "demo.html"
+      - "playground.html"
       - "docs.html"
       - "roadmap.html"
       - "site.css"
       - "site.js"
       - "demo.js"
+      - "playground.js"
+      - "freeflow.js"
       - "dist/**"
       - "assets/**"
       - "robots.txt"
@@ -71,6 +74,7 @@ jobs:
 
           check_page "https://sayfill.com/" '<link rel="canonical" href="https://sayfill.com/">' /tmp/sayfill-home.html
           check_page "https://sayfill.com/demo.html" '<link rel="canonical" href="https://sayfill.com/demo.html">' /tmp/sayfill-demo.html
+          check_page "https://sayfill.com/playground.html" '<link rel="canonical" href="https://sayfill.com/playground.html">' /tmp/sayfill-playground.html
           check_page "https://sayfill.com/docs.html" '<link rel="canonical" href="https://sayfill.com/docs.html">' /tmp/sayfill-docs.html
           check_page "https://sayfill.com/roadmap.html" '<link rel="canonical" href="https://sayfill.com/roadmap.html">' /tmp/sayfill-roadmap.html
           check_page "https://sayfill.com/robots.txt" 'Sitemap: https://sayfill.com/sitemap.xml' /tmp/sayfill-robots.txt

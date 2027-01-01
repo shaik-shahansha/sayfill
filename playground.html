@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sayfill Playground: test multilingual voice form filling, tune every option, copy the exact developer script tag and Chrome extension settings, and try experimental local AI form filling.">
+<meta name="author" content="Shahansha Shaik">
+<link rel="canonical" href="https://sayfill.com/playground.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23086c55'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sayfill">
+<meta property="og:title" content="Playground | Sayfill">
+<meta property="og:description" content="Try Sayfill, choose every voice form-filling option, and copy the exact script tag or Chrome extension settings. Experimental local AI form filling included.">
+<meta property="og:url" content="https://sayfill.com/playground.html">
+<meta property="og:image" content="https://sayfill.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sayfill — Say it. It fills. Voice form filling with a microphone.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Playground | Sayfill">
+<meta name="twitter:description" content="Try Sayfill, choose every voice form-filling option, and copy the exact script tag or Chrome extension settings.">
+<meta name="twitter:image" content="https://sayfill.com/assets/og-image.jpg">
+<title>Playground | Sayfill</title>
+<link rel="stylesheet" href="site.css?v=0.4.0">
+</head>
+<body>
+<header class="nav"><div class="wrap"><a href="index.html" class="brand"><i>S</i><span>Sayfill<small>Say it. It fills.</small></span></a><nav class="links"><a href="index.html">Home</a><a href="demo.html">Live demo</a><a href="playground.html" aria-current="page">Playground</a><a href="docs.html">Documentation</a><a href="roadmap.html">Roadmap</a></nav><div class="nav-actions"><span class="navtag">OPEN SOURCE · FREE</span><a class="btn github" href="https://github.com/shaik-shahansha/sayfill" target="_blank" rel="noopener" aria-label="Sayfill on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a></div></div></header>
+
+<main class="wrap">
+  <div class="pagehead">
+    <span class="eyebrow">PLAYGROUND</span>
+    <h1>Try it. Shape it. Ship it.</h1>
+    <p>Test voice form filling, tune every option, and copy the exact script tag or Chrome extension settings. The Experimental tab previews whole-form free-flow filling with rules, local AI, and browser built-in AI.</p>
+  </div>
+
+  <div class="pg-tabs" role="tablist" aria-label="Playground modes">
+    <button class="pg-tab active" id="tab-simple" type="button" role="tab" aria-selected="true" aria-controls="panel-simple">Simple</button>
+    <button class="pg-tab" id="tab-experimental" type="button" role="tab" aria-selected="false" aria-controls="panel-experimental">Experimental <span class="pg-badge">new</span></button>
+  </div>
+
+  <section class="pg-panel" id="panel-simple" role="tabpanel" aria-labelledby="tab-simple">
+    <div class="pg-layout">
+      <div class="pg-main">
+        <section class="panel">
+          <div class="pg-card-head">
+            <div><h2>Sample enquiry form</h2><p class="muted">Focus a field and use the floating microphone. Nothing is submitted or stored.</p></div>
+            <span class="pg-status-chip" id="pgEngineState">Checking…</span>
+          </div>
+          <form id="pgForm" autocomplete="on">
+            <div class="pg-form-grid">
+              <div><label for="fullname">Full name</label><input id="fullname" name="fullname" type="text" autocomplete="name" placeholder="Click here to dictate a name"></div>
+              <div><label for="city">City or village</label><input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Where do you live?"></div>
+              <div><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What is your enquiry about?"></div>
+              <div><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+              <div class="pg-full"><label for="msg">Your message</label><textarea id="msg" name="msg" rows="3" placeholder="Tell us about your request..."></textarea></div>
+            </div>
+            <details class="pg-safety">
+              <summary>Safety examples (protected fields)</summary>
+              <div class="pg-form-grid">
+                <div><label for="pgPass">Password (no dictation)</label><input id="pgPass" type="password" placeholder="Protected field"></div>
+                <div><label for="pgIgnore">Explicitly excluded</label><input id="pgIgnore" type="text" data-sayfill-ignore placeholder="No mic on this field"></div>
+              </div>
+              <p class="pg-sensitive-note">Passwords and fields marked <code>data-sayfill-ignore</code> never receive voice controls.</p>
+            </details>
+            <div class="pg-form-actions">
+              <button class="btn primary" type="button" id="pgReviewBtn">Review entered values</button>
+              <button class="btn" type="button" id="pgResetBtn">Clear fields</button>
+            </div>
+            <p id="pgDemoResult" class="muted" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <aside class="pg-side">
+        <section class="panel">
+          <h2>Configure the widget</h2>
+          <p class="muted">Every change updates the live widget and the generated code.</p>
+          <div class="pg-control-grid">
+            <div><label for="pgMode">Fill mode</label>
+              <select id="pgMode">
+                <option value="field">One field at a time</option>
+                <option value="guided">Guided: next field after pause</option>
+                <option value="labels">One sentence: name / city / subject</option>
+              </select>
+            </div>
+            <div><label for="pgEngine">Speech engine</label>
+              <select id="pgEngine">
+                <option value="browser">Browser Web Speech API</option>
+                <option value="tinyasr">TinyASR offline (WASM)</option>
+                <option value="auto">Auto: browser, fallback offline</option>
+              </select>
+            </div>
+          </div>
+          <label class="pg-check"><input type="checkbox" id="pgShowPicker" checked> Show language picker next to the microphone</label>
+          <label for="pgLanguage">Default language</label>
+          <select id="pgLanguage"><option value="">Auto (browser language)</option></select>
+          <div class="pg-subhead"><span>Languages in the picker</span><span id="pgLangCount"></span></div>
+          <div class="pg-lang-tools"><input type="search" id="pgLangSearch" placeholder="Search languages…"><button type="button" id="pgLangAll" class="pg-mini">All</button><button type="button" id="pgLangNone" class="pg-mini">None</button></div>
+          <div id="pgLangList" class="pg-lang-list" role="group" aria-label="Enabled languages"></div>
+          <details class="pg-advanced">
+            <summary>Field targeting &amp; advanced options</summary>
+            <label for="pgSelector">Only these fields (optional CSS selector)</label>
+            <input type="text" id="pgSelector" placeholder="e.g. #pgForm input, #pgForm textarea" spellcheck="false" autocomplete="off">
+            <p class="pg-note">Match the fields themselves, not just the form container.</p>
+            <label for="pgExclude">Exclude fields or containers (optional CSS selector)</label>
+            <input type="text" id="pgExclude" placeholder="e.g. .no-voice" spellcheck="false" autocomplete="off">
+            <div class="pg-subhead"><span>Allowed field types</span><span id="pgTypeCount"></span></div>
+            <div id="pgFieldTypes" class="pg-types" role="group" aria-label="Allowed field types"></div>
+            <label for="pgPauseMs">Guided mode silence pause (ms)</label>
+            <input type="number" id="pgPauseMs" min="300" max="10000" step="100" value="2000">
+            <label class="pg-check"><input type="checkbox" id="pgObserve" checked> Detect dynamically added fields</label>
+          </details>
+          <p id="pgConfigError" class="pg-error" role="alert"></p>
+        </section>
+
+        <section class="panel">
+          <div class="pg-code-head"><h3>Developer script tag</h3><button class="copy" type="button" data-copy="pgDevScript">Copy</button></div>
+          <p class="muted">Pinned to v0.4.0 with Subresource Integrity. Paste once before <code>&lt;/body&gt;</code>.</p>
+          <div class="codebox pg-codebox"><pre id="pgDevScript">&lt;script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js" defer&gt;&lt;/script&gt;</pre></div>
+        </section>
+
+        <section class="panel">
+          <div class="pg-code-head"><h3>Chrome extension settings</h3><button class="copy" type="button" data-copy="pgExtSummary">Copy</button></div>
+          <p class="muted">Match these choices in the Sayfill extension popup. <a href="docs.html#extension" style="text-decoration:underline">Extension guide →</a></p>
+          <dl id="pgExtList" class="pg-ext-list"></dl>
+          <pre id="pgExtSummary" class="pg-copy-src"></pre>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pg-panel" id="panel-experimental" role="tabpanel" aria-labelledby="tab-experimental" hidden>
+    <div class="pg-exp-top">
+      <div class="pg-main">
+        <section class="panel">
+          <span class="eyebrow">EXPERIMENTAL · WHOLE-FORM FREE-FLOW</span>
+          <h2>One sentence. The whole form.</h2>
+          <p class="muted">Paste or speak one sentence and compare deterministic rules, a local Transformers.js model, and the browser built-in LanguageModel. Nothing is sent to a server.</p>
+          <label for="expTranscript" class="pg-field-label">Sentence to extract</label>
+          <textarea id="expTranscript" class="pg-transcript" rows="3">My name is Ramesh Kumar, I live in Bangalore, my phone number is 9876543210, and I want to apply for a new connection.</textarea>
+          <form id="expForm" autocomplete="on">
+            <div class="pg-exp-form">
+              <div><label for="expFullname">Full name</label><input id="expFullname" name="fullname" autocomplete="name"></div>
+              <div><label for="expPhone">Phone number</label><input id="expPhone" name="phone" type="tel" autocomplete="tel"></div>
+              <div><label for="expCity">City</label><input id="expCity" name="city" autocomplete="address-level2"></div>
+              <div><label for="expEmail">Email</label><input id="expEmail" name="email" type="email" autocomplete="email"></div>
+              <div><label for="expConnection">Application type</label><select id="expConnection" name="connection_type"><option value="">Choose…</option><option value="new">New connection</option><option value="transfer">Transfer</option><option value="complaint">Complaint</option></select></div>
+              <div><label for="expMessage">Message</label><textarea id="expMessage" name="message" rows="2"></textarea></div>
+            </div>
+            <div class="pg-form-actions"><button class="btn" type="button" id="expResetBtn">Reset experimental form</button></div>
+            <p id="expDemoResult" class="muted" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <aside class="pg-side">
+        <section class="panel">
+          <div class="pg-code-head"><h3>Developer script tag</h3><button class="copy" type="button" data-copy="pgExpDevScript">Copy</button></div>
+          <p class="muted">The real v0.4.0 widget tag for your current settings. The selected experimental method is noted in a comment; core plugin support for free-flow is next.</p>
+          <div class="codebox pg-codebox"><pre id="pgExpDevScript">&lt;script src="https://cdn.jsdelivr.net/npm/sayfill@0.4.0/dist/sayfill.js" defer&gt;&lt;/script&gt;</pre></div>
+          <p id="pgExpSelection" class="pg-note"></p>
+        </section>
+
+        <section class="panel">
+          <h3>Enable built-in AI (Chrome &amp; Edge)</h3>
+          <details class="pg-instr" open>
+            <summary><b>Chrome</b></summary>
+            <ol>
+              <li>Use desktop Chrome 148+ on supported hardware (Windows 10/11, macOS 13+, Linux, or Chromebook Plus; about 22 GB free disk; 4+ GB VRAM GPU or 16 GB RAM with 4+ CPU cores; unmetered network).</li>
+              <li>Open <code>chrome://on-device-internals</code> and check that the Broker State has no errors. The model downloads on first use; <code>chrome://components</code> may list <b>Optimization Guide On Device Model</b> with a <b>Check for update</b> button if present.</li>
+              <li>If <code>LanguageModel</code> is missing or unavailable on your Chrome build, open <code>chrome://flags</code>, enable <code>#prompt-api-for-gemini-nano</code> and <code>#optimization-guide-on-device-model</code> when listed, then restart Chrome.</li>
+              <li>Check <code>chrome://policy</code>: enterprise policies such as <code>GenAILocalFoundationalModelSettings</code> or <code>ComponentUpdatesEnabled</code> must not block local models, and Chrome must be allowed to download model components.</li>
+              <li>Reload this page. If availability is <code>downloadable</code> or <code>downloading</code>, click <b>Run built-in model</b> and keep the page open while the model downloads. Details: <a href="https://developer.chrome.com/docs/ai/prompt-api" target="_blank" rel="noopener">Chrome Prompt API docs</a>.</li>
+            </ol>
+            <h4>Microsoft Edge</h4>
+            <ol>
+              <li>Use Microsoft Edge 158 or later on Windows 10/11, macOS 13.3+, or 64-bit Linux with Vulkan; at least 20 GB free disk, 3 GB+ VRAM, and an unmetered connection.</li>
+              <li>Open <code>edge://flags</code>, search for <b>Prompt API</b>, set it to <b>Enabled</b>, and restart Edge. Optionally enable <b>Enable on device AI model debug logs</b> too.</li>
+              <li>Open <b>Settings → Copilot and AI</b> and make sure <b>On-device AI</b> is turned on. (It is off by default in Canary/Dev/Beta; enabling the Prompt API flag enables it automatically, but verify.)</li>
+              <li>Open <code>edge://on-device-internals</code> and confirm <b>Device performance class</b> is <b>Medium</b> or greater.</li>
+              <li>Check <code>edge://policy</code>: <code>GenAILocalFoundationalModelSettings</code> and <code>ComponentUpdatesEnabled</code> must not block the on-device model. Reload this page and click <b>Run built-in model</b>; the first run downloads the model. Details: <a href="https://learn.microsoft.com/en-us/microsoft-edge/web-ai/prompt-api" target="_blank" rel="noopener">Edge Prompt API docs</a>.</li>
+            </ol>
+          </details>
+        </section>
+
+        <section class="panel">
+          <h3>Diagnostics</h3>
+          <pre id="pgDiag" class="pg-diag">Checking environment…</pre>
+        </section>
+      </aside>
+    </div>
+
+    <div class="pg-lab-grid">
+      <article class="pg-method">
+        <h3>1. Rule-based (no AI)</h3>
+        <p>Deterministic patterns, field schema and select-option matching. Offline and instant.</p>
+        <button class="btn primary" type="button" id="expRunRules">Fill using rules</button>
+        <div id="expRulesStatus" class="pg-status"></div>
+        <pre id="expRulesOut" class="pg-output">Ready.</pre>
+      </article>
+
+      <article class="pg-method">
+        <h3>2. Transformers.js small model</h3>
+        <p>Runs a small instruct model locally in this browser. First run downloads the model and caches it; later runs are local. Review results: small models can overfill fields.</p>
+        <label for="expModelSelect">Model</label>
+        <select id="expModelSelect">
+          <option value="onnx-community/SmolLM2-360M-Instruct-ONNX">SmolLM2-360M Instruct (English, ~370 MB q4)</option>
+          <option value="onnx-community/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B Instruct (multilingual-ish, ~750 MB q4)</option>
+        </select>
+        <details>
+          <summary>Advanced: model download host</summary>
+          <label for="expModelHost">Model host</label>
+          <input type="text" id="expModelHost" value="https://www.modelscope.cn/models/">
+          <label for="expModelId">Model id</label>
+          <input type="text" id="expModelId" value="onnx-community/SmolLM2-360M-Instruct-ONNX">
+        </details>
+        <button class="btn primary" type="button" id="expRunLocal">Load &amp; run local model</button>
+        <progress id="expModelProgress" max="100" value="0"></progress>
+        <div id="expLocalStatus" class="pg-status"></div>
+        <pre id="expLocalOut" class="pg-output">Ready.</pre>
+      </article>
+
+      <article class="pg-method">
+        <h3>3. Browser built-in LanguageModel</h3>
+        <p>Uses Chrome or Edge built-in on-device model when available. Follow the enablement instructions above; the model downloads on first use.</p>
+        <div class="pg-form-actions">
+          <button class="btn" type="button" id="expCheckBuiltin">Check availability</button>
+          <button class="btn primary" type="button" id="expRunBuiltin">Run built-in model</button>
+        </div>
+        <div id="expBuiltinStatus" class="pg-status"></div>
+        <pre id="expBuiltinOut" class="pg-output">Ready.</pre>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><strong>Sayfill</strong><span>Free embeddable voice form filling · v0.4.0 · By <a href="https://shahansha.com" target="_blank" rel="me noopener" style="text-decoration:underline">Shahansha Shaik</a></span><a href="demo.html">Live demo</a><a href="docs.html#privacy">Privacy &amp; limitations</a></div></footer>
+<script src="dist/sayfill.js?v=0.4.0" data-sayfill-auto="false"></script>
+<script src="freeflow.js?v=0.4.0"></script>
+<script src="site.js?v=0.4.0"></script>
+<script src="playground.js?v=0.4.0"></script>
+<a class="bmc-button" href="https://buymeacoffee.com/shahansha" target="_blank" rel="noopener" aria-label="Buy me a coffee"><span class="bmc-icon" aria-hidden="true"><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z'/><path d='M17 10h2a3 3 0 0 1 0 6h-2'/><path d='M8 3v2M12 3v2M16 3v2'/></svg></span>Buy me a coffee</a>
+</body>
+</html>

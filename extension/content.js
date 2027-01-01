@@ -25,7 +25,7 @@
       engine: s.engine,
       fillMode: s.fillMode,
       showLanguagePicker: s.showLanguagePicker,
-      tinyasrBase: s.engine === 'tinyasr' && chrome.runtime && chrome.runtime.getURL ? chrome.runtime.getURL('tinyasr/') : null
+      tinyasrBase: (s.engine === 'tinyasr' || s.engine === 'auto') && chrome.runtime && chrome.runtime.getURL ? chrome.runtime.getURL('tinyasr/') : null
     };
     if (Array.isArray(s.languages) && s.languages.length) options.languages = s.languages;
     if (s.language) options.language = s.language;
