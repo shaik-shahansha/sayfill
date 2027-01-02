@@ -102,6 +102,7 @@ jobs:
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-mobile.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-windows.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-chrome-extension.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-hero.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-demo.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-home.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-popup.jpg

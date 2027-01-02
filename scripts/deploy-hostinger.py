@@ -59,6 +59,7 @@ SITE_FILES = [
     "assets/og-mobile.jpg",
     "assets/og-windows.jpg",
     "assets/og-chrome-extension.jpg",
+    "assets/sayfill-chrome-hero.jpg",
     "assets/sayfill-chrome-demo.jpg",
     "assets/sayfill-chrome-home.jpg",
     "assets/sayfill-chrome-popup.jpg",
