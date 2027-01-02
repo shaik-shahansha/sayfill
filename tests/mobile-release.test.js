@@ -37,7 +37,7 @@ test('mobile landing page has SEO metadata, structured data and working assets',
   assert.ok(html.includes('id="install"'));
   assert.ok(html.includes('Download testing APK'));
   assert.ok(html.includes('https://github.com/shaik-shahansha/sayfill/releases/download/android-v1.0.0/sayfill-keyboard-1.0.0.apk'));
-  assert.ok(html.includes('1632b4aaf6899508e42e2f6141d8bd60974ead9cb50e2391567df4d050d26fb5'));
+  assert.ok(html.includes('cbc91fa916227d06938c10d179598f1e8a1021510270f2b59d511a4e3deaf26b'));
   assert.ok(html.includes('Install in 4 steps'));
 });
 
@@ -62,13 +62,17 @@ test('privacy policy is public, complete and linked from every page',()=>{
   assert.ok(html.includes('<link rel="canonical" href="https://sayfill.com/privacy.html">'));
   assert.ok(html.includes('<meta property="og:url" content="https://sayfill.com/privacy.html">'));
   assert.ok(!/name="robots"[^>]*noindex/i.test(html));
-  for(const page of ['index.html','demo.html','playground.html','docs.html','roadmap.html','privacy.html','terms.html','ai-disclaimer.html','cookies.html','mobile.html']){
-    assert.ok(/<nav class="links">[\s\S]*?href="mobile\.html"[\s\S]*?<\/nav>/.test(read(page)),page+' must show the Android menu item');
+  for(const page of ['index.html','demo.html','playground.html','docs.html','roadmap.html','privacy.html','terms.html','ai-disclaimer.html','cookies.html','mobile.html','windows.html']){
+    const nav=read(page).match(/<nav class="links">[\s\S]*?<\/nav>/);
+    assert.ok(nav,page+' must have a nav');
+    assert.ok(nav[0].includes('Platforms'),page+' must show the Platforms menu');
+    assert.ok(nav[0].includes('href="mobile.html"'),page+' must link to the Android page');
+    assert.ok(nav[0].includes('href="windows.html"'),page+' must link to the Windows page');
   }
   const sitemap=read('sitemap.xml');
-  for(const url of ['https://sayfill.com/mobile.html','https://sayfill.com/privacy.html'])assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
+  for(const url of ['https://sayfill.com/mobile.html','https://sayfill.com/windows.html','https://sayfill.com/privacy.html'])assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
   const deploy=read('scripts/deploy-hostinger.py');
-  for(const f of ['mobile.html','privacy.html','assets/og-mobile.jpg','assets/sayfill-keyboard-preview.png','assets/sayfill-keyboard-setup.png','assets/sayfill-keyboard-languages.png','assets/sayfill-keyboard-picker.png','assets/sayfill-keyboard-qwerty.png','assets/sayfill-keyboard-notes.png','assets/sayfill-keyboard-dictate.png','assets/sayfill-keyboard-dark.png']){
+  for(const f of ['mobile.html','windows.html','privacy.html','assets/og-mobile.jpg','assets/og-windows.jpg','assets/sayfill-windows-general.png','assets/sayfill-windows-dictate.png','assets/sayfill-windows-languages.png','assets/sayfill-windows-notes.png','assets/sayfill-windows-floating.png','assets/sayfill-keyboard-preview.png','assets/sayfill-keyboard-setup.png','assets/sayfill-keyboard-languages.png','assets/sayfill-keyboard-picker.png','assets/sayfill-keyboard-qwerty.png','assets/sayfill-keyboard-notes.png','assets/sayfill-keyboard-dictate.png','assets/sayfill-keyboard-dark.png']){
     assert.ok(deploy.includes(f),'deploy script missing '+f);
   }
 });

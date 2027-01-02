@@ -471,23 +471,30 @@ class SayfillImeService : InputMethodService(), DictationManager.Listener {
                     currentInputConnection?.commitText(char.toString(), 1)
                     clearUndo()
                     qwertyIdleHint = null
+                    refreshAutoCaps()
                     updateQwertyDictationUi()
                 }
                 override fun onSwipeWord(word: String) {
                     currentInputConnection?.commitText("$word ", 1)
                     clearUndo()
                     qwertyIdleHint = "Swipe typed"
+                    refreshAutoCaps()
                     updateQwertyDictationUi()
                 }
-                override fun onBackspace() = deleteBackward()
+                override fun onBackspace() {
+                    deleteBackward()
+                    refreshAutoCaps()
+                }
                 override fun onSpace() {
                     commitLiteral(" ")
                     qwertyIdleHint = null
+                    refreshAutoCaps()
                     updateQwertyDictationUi()
                 }
                 override fun onEnter() {
                     performEnter()
                     qwertyIdleHint = null
+                    refreshAutoCaps()
                     updateQwertyDictationUi()
                 }
                 override fun onSelectAll() = selectAllText()
@@ -522,13 +529,45 @@ class SayfillImeService : InputMethodService(), DictationManager.Listener {
         keyboardPanel?.visibility = if (panel == Panel.VOICE) View.VISIBLE else View.GONE
         qwertyPanel?.visibility = if (panel == Panel.QWERTY) View.VISIBLE else View.GONE
         languagePanel?.visibility = View.GONE
-        if (panel == Panel.QWERTY) qwertyView?.resetState()
+        if (panel == Panel.QWERTY) {
+            qwertyView?.resetState()
+            qwertyView?.setAutoCaps(shouldAutoCapitalize())
+        }
         if (panel == Panel.VOICE && !imeOwnsDictation && qwertyIdleHint != null) {
             qwertyIdleHint = null
             refreshReadyState()
         } else {
             updateQwertyDictationUi()
         }
+    }
+
+    private fun refreshAutoCaps() {
+        if (currentPanel == Panel.QWERTY) {
+            qwertyView?.setAutoCaps(shouldAutoCapitalize())
+        }
+    }
+
+    private fun shouldAutoCapitalize(): Boolean {
+        val info = currentInputEditorInfo
+        val type = info?.inputType ?: 0
+        val cls = type and InputType.TYPE_MASK_CLASS
+        if (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE || cls == InputType.TYPE_CLASS_DATETIME) return false
+        if (cls == InputType.TYPE_CLASS_TEXT) {
+            val variation = type and InputType.TYPE_MASK_VARIATION
+            if (variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD ||
+                variation == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS ||
+                variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS ||
+                variation == InputType.TYPE_TEXT_VARIATION_URI
+            ) return false
+        }
+        val ic = currentInputConnection ?: return true
+        val before = ic.getTextBeforeCursor(8, 0)?.toString() ?: return true
+        val trimmed = before.trimEnd(' ')
+        if (trimmed.isEmpty()) return true
+        val last = trimmed.last()
+        return last == '.' || last == '!' || last == '?' || last == '\n' || last == '\r'
     }
 
     private fun showLanguagePicker() {
@@ -658,7 +697,7 @@ class SayfillImeService : InputMethodService(), DictationManager.Listener {
         imeOwnsDictation = true
         lastState = DictationManager.State.LOADING
         updateMicForState(lastState, "Starting…")
-        DictationManager.start(this, catalog, locale, this)
+        DictationManager.start(this, catalog, locale, this, prefs.autoStopPauseMs())
     }
 
     private fun updateMicForState(state: DictationManager.State, message: String?) {
@@ -844,6 +883,7 @@ class SayfillImeService : InputMethodService(), DictationManager.Listener {
             // commitText replaces any composing text with the final, formatted transcript.
             ic.commitText(text, 1)
             lastCommitted = text
+            refreshAutoCaps()
         } else if (ic != null) {
             clearComposing()
             lastCommitted = ""

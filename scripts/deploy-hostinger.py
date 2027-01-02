@@ -20,6 +20,7 @@ PAGES = {
     "docs.html": "https://sayfill.com/docs.html",
     "roadmap.html": "https://sayfill.com/roadmap.html",
     "mobile.html": "https://sayfill.com/mobile.html",
+    "windows.html": "https://sayfill.com/windows.html",
     "privacy.html": "https://sayfill.com/privacy.html",
     "terms.html": "https://sayfill.com/terms.html",
     "ai-disclaimer.html": "https://sayfill.com/ai-disclaimer.html",
@@ -28,6 +29,7 @@ PAGES = {
 
 PAGE_OG_IMAGES = {
     "mobile.html": "https://sayfill.com/assets/og-mobile.jpg?v=2",
+    "windows.html": "https://sayfill.com/assets/og-windows.jpg?v=1",
 }
 
 SITE_FILES = [
@@ -37,6 +39,7 @@ SITE_FILES = [
     "docs.html",
     "roadmap.html",
     "mobile.html",
+    "windows.html",
     "privacy.html",
     "terms.html",
     "ai-disclaimer.html",
@@ -51,7 +54,13 @@ SITE_FILES = [
     "assets/og-image.jpg",
     "assets/apple-touch-icon.png",
     "assets/og-mobile.jpg",
+    "assets/og-windows.jpg",
     "assets/shahansha.jpg",
+    "assets/sayfill-windows-general.png",
+    "assets/sayfill-windows-dictate.png",
+    "assets/sayfill-windows-languages.png",
+    "assets/sayfill-windows-notes.png",
+    "assets/sayfill-windows-floating.png",
     "assets/sayfill-keyboard-preview.png",
     "assets/sayfill-keyboard-setup.png",
     "assets/sayfill-keyboard-dictate.png",

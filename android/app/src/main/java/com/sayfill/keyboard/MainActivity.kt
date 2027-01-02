@@ -116,6 +116,10 @@ class MainActivity : Activity() {
     private var themeSystemButton: TextView? = null
     private var themeLightButton: TextView? = null
     private var themeDarkButton: TextView? = null
+    private var autoStopSwitch: Switch? = null
+    private var autoStop2Button: TextView? = null
+    private var autoStop3Button: TextView? = null
+    private var autoStop5Button: TextView? = null
     private var isDark = false
 
     // Languages tab
@@ -492,6 +496,7 @@ class MainActivity : Activity() {
         col.addView(buildSetupCard())
         col.addView(buildKeyboardModeCard())
         col.addView(buildThemeCard())
+        col.addView(buildAutoStopCard())
         col.addView(buildPrivacyMiniCard())
         return scroll
     }
@@ -617,6 +622,121 @@ class MainActivity : Activity() {
             setPadding(0, dp(8), 0, 0)
         })
         return card
+    }
+
+    private fun buildAutoStopCard(): View {
+        val card = card()
+        card.addView(TextView(this).apply {
+            text = "Auto-stop after pause"
+            setTextColor(COLOR_DARK)
+            textSize = 15f
+            setTypeface(typeface, Typeface.BOLD)
+        })
+        card.addView(TextView(this).apply {
+            text = "Finish dictation automatically when you stop speaking and pause. Your text is kept and inserted just like tapping Stop."
+            setTextColor(COLOR_MUTED)
+            textSize = 12.5f
+            setLineSpacing(0f, 1.12f)
+            setPadding(0, dp(3), 0, 0)
+        })
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val labelCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        labelCol.addView(TextView(this).apply {
+            text = "Auto-stop after a long pause"
+            setTextColor(COLOR_INK)
+            textSize = 14f
+            setTypeface(typeface, Typeface.BOLD)
+        })
+        labelCol.addView(TextView(this).apply {
+            text = "Applies to the keyboard voice panel and the Dictate test pad."
+            setTextColor(COLOR_MUTED)
+            textSize = 12f
+            setLineSpacing(0f, 1.1f)
+            setPadding(0, dp(2), dp(8), 0)
+        })
+        row.addView(labelCol)
+        val toggle = Switch(this).apply {
+            showText = false
+            isChecked = prefs.autoStopEnabled
+            thumbTintList = ColorStateList.valueOf(if (isChecked) COLOR_BRAND else COLOR_SWITCH_THUMB_OFF)
+            trackTintList = ColorStateList.valueOf(if (isChecked) COLOR_SWITCH_TRACK_ON else COLOR_SWITCH_TRACK_OFF)
+            setOnCheckedChangeListener { _, checked ->
+                prefs.autoStopEnabled = checked
+                thumbTintList = ColorStateList.valueOf(if (checked) COLOR_BRAND else COLOR_SWITCH_THUMB_OFF)
+                trackTintList = ColorStateList.valueOf(if (checked) COLOR_SWITCH_TRACK_ON else COLOR_SWITCH_TRACK_OFF)
+                refreshAutoStopButtons()
+                Toast.makeText(
+                    this@MainActivity,
+                    if (checked) "Auto-stop on: dictation finishes after ${prefs.autoStopSeconds} seconds of silence." else "Auto-stop off: tap Stop to finish dictation.",
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
+        autoStopSwitch = toggle
+        row.addView(toggle)
+        card.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+
+        val segment = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            background = rounded(COLOR_SEGMENT_TRACK, 13f)
+            setPadding(dp(3), dp(3), dp(3), dp(3))
+        }
+        fun durationButton(seconds: Int): TextView = TextView(this).apply {
+            text = "${seconds}s"
+            gravity = Gravity.CENTER
+            textSize = 13.5f
+            setTypeface(Typeface.DEFAULT, Typeface.BOLD)
+            isClickable = true
+            isFocusable = true
+            includeFontPadding = false
+            setOnClickListener {
+                prefs.autoStopSeconds = seconds
+                prefs.autoStopEnabled = true
+                autoStopSwitch?.isChecked = true
+                refreshAutoStopButtons()
+                Toast.makeText(this@MainActivity, "Auto-stop after $seconds seconds of silence.", Toast.LENGTH_SHORT).show()
+            }
+        }
+        val two = durationButton(2)
+        val three = durationButton(3)
+        val five = durationButton(5)
+        autoStop2Button = two
+        autoStop3Button = three
+        autoStop5Button = five
+        segment.addView(two, LinearLayout.LayoutParams(0, dp(38), 1f))
+        segment.addView(three, LinearLayout.LayoutParams(0, dp(38), 1f))
+        segment.addView(five, LinearLayout.LayoutParams(0, dp(38), 1f))
+        card.addView(segment, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)).apply { topMargin = dp(10) })
+        card.addView(TextView(this).apply {
+            text = "Choose how long Sayfill waits after your last spoken words before finishing automatically."
+            setTextColor(COLOR_MUTED)
+            textSize = 12f
+            setLineSpacing(0f, 1.12f)
+            setPadding(0, dp(8), 0, 0)
+        })
+        return card
+    }
+
+    private fun refreshAutoStopButtons() {
+        val enabled = prefs.autoStopEnabled
+        val seconds = prefs.autoStopSeconds
+        fun style(button: TextView?, sec: Int) {
+            button ?: return
+            val selected = enabled && seconds == sec
+            button.background = if (selected) rippleBg(COLOR_BRAND, 11f, rippleColor = Color.argb(70, 255, 255, 255)) else rippleBg(Color.TRANSPARENT, 11f)
+            button.setTextColor(if (selected) COLOR_ON_BRAND else COLOR_INK)
+            button.alpha = if (enabled) 1f else 0.45f
+            button.isEnabled = enabled
+        }
+        style(autoStop2Button, 2)
+        style(autoStop3Button, 3)
+        style(autoStop5Button, 5)
     }
 
     private fun setThemeMode(mode: String) {
@@ -1021,7 +1141,7 @@ class MainActivity : Activity() {
         testEdit?.setText("")
         testStatus?.text = "Preparing offline engine…"
         updateTestButton(DictationManager.State.LOADING)
-        DictationManager.start(this, catalog, locale, testListener)
+        DictationManager.start(this, catalog, locale, testListener, prefs.autoStopPauseMs())
     }
 
     private fun updateTestButton(state: DictationManager.State) {
@@ -1670,6 +1790,7 @@ class MainActivity : Activity() {
         refreshSetupStatus()
         refreshKeyboardModeButtons()
         refreshThemeButtons()
+        refreshAutoStopButtons()
         refreshLanguageRows()
         refreshStorageInfo()
         refreshNotes()

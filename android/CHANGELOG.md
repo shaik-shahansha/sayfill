@@ -7,7 +7,7 @@ All notable changes to the Android app are listed here. The web widget, Chrome e
 ### Voice keyboard
 - Voice-first Android IME (`com.sayfill.keyboard`) that works in standard text fields across apps and mobile browsers once selected as the Android keyboard; opens on the large microphone panel by default.
 - On-device TinyASR engine via Rust/JNI for `arm64-v8a` and `x86_64`; no audio leaves the device and no audio files are written.
-- Streaming word insertion while speaking, with Undo, Select all, Space, Backspace and Enter keys (Enter respects the editor's Search/Go/Send action).
+- Streaming word insertion while speaking, with Undo, Select all, Space, Backspace and Enter keys (Enter respects the editor's Search/Go/Send action). Optional **auto-stop after pause** setting (on by default, 2/3/5 seconds of silence) finishes dictation automatically after you stop speaking, both in the keyboard and the Dictate test pad.
 - Backspace is immediate on touch-down, supports hold-to-repeat, and deletes the current selection (including after Select all).
 - Share button in the keyboard header shares the last successful non-sensitive dictation via the Android share sheet.
 - In-keyboard language panel listing all 76 locales; switching languages is one tap. Downloaded packs can be chosen offline; undownloaded ones open Sayfill to download.
@@ -18,6 +18,7 @@ All notable changes to the Android app are listed here. The web widget, Chrome e
 - Second keyboard panel with a full QWERTY layout, Shift, `?123` symbols page, Space, Enter and hold-to-repeat Backspace, so you can type without leaving Sayfill.
 - Voice header keyboard button opens QWERTY; QWERTY's Voice chip returns to the voice panel; QWERTY's small microphone button dictates inline from the keys. The keyboard remembers the last panel you used (voice or QWERTY) and reopens in it in every app, including after sending a message in chat apps; picking a layout in General still sets the starting panel.
 - Row-aware key hit testing: taps in the side gutters before `a` and after `l`, and in small gaps between keys, type the nearest key in that row instead of being ignored.
+- Sentence-aware auto-capitalization in QWERTY mode: the first letter of an empty field or new sentence is automatically capitalized (including the first letter of a swipe-typed word), while password/email/URL/phone fields are excluded and manual Shift still overrides.
 - Local swipe (glide) typing over a bundled 12,000-word English frequency list (`assets/glide/qwerty_en.tsv`, CC BY-SA 4.0 derived from Voice Keyboard/FrequencyWords; notices included). Tap and swipe both work offline.
 - Keyboard layout setting in the companion app: Voice (default) or QWERTY + swipe; applies next time the keyboard opens.
 

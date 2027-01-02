@@ -9,6 +9,8 @@ on:
       - "playground.html"
       - "docs.html"
       - "roadmap.html"
+      - "mobile.html"
+      - "windows.html"
       - "privacy.html"
       - "terms.html"
       - "ai-disclaimer.html"
@@ -81,6 +83,8 @@ jobs:
           check_page "https://sayfill.com/playground.html" '<link rel="canonical" href="https://sayfill.com/playground.html">' /tmp/sayfill-playground.html
           check_page "https://sayfill.com/docs.html" '<link rel="canonical" href="https://sayfill.com/docs.html">' /tmp/sayfill-docs.html
           check_page "https://sayfill.com/roadmap.html" '<link rel="canonical" href="https://sayfill.com/roadmap.html">' /tmp/sayfill-roadmap.html
+          check_page "https://sayfill.com/mobile.html" '<link rel="canonical" href="https://sayfill.com/mobile.html">' /tmp/sayfill-mobile.html
+          check_page "https://sayfill.com/windows.html" '<link rel="canonical" href="https://sayfill.com/windows.html">' /tmp/sayfill-windows.html
           check_page "https://sayfill.com/privacy.html" '<link rel="canonical" href="https://sayfill.com/privacy.html">' /tmp/sayfill-privacy.html
           check_page "https://sayfill.com/terms.html" '<link rel="canonical" href="https://sayfill.com/terms.html">' /tmp/sayfill-terms.html
           check_page "https://sayfill.com/ai-disclaimer.html" '<link rel="canonical" href="https://sayfill.com/ai-disclaimer.html">' /tmp/sayfill-ai.html
@@ -92,6 +96,10 @@ jobs:
 
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/dist/sayfill.js
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-image.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-mobile.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-windows.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-windows-general.png
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-windows-floating.png
 
           test "$(curl -sS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null -w '%{http_code} %{redirect_url}' https://www.sayfill.com/)" = "301 https://sayfill.com/"
           test "$(curl -sS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null -w '%{http_code} %{redirect_url}' http://sayfill.com/)" = "301 https://sayfill.com/"

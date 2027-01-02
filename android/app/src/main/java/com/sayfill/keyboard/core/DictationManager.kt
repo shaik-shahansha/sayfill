@@ -16,6 +16,7 @@ import com.sayfill.keyboard.data.PackSpec
 import org.json.JSONArray
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.sqrt
 
 /**
  * App-process singleton that owns microphone capture, the native model, and the active streaming
@@ -107,6 +108,7 @@ object DictationManager {
         val catalog: ModelCatalog,
         val locale: LocaleSpec,
         val listener: Listener,
+        val autoStopPauseMs: Long,
     ) {
         val stopRequested = AtomicBoolean(false)
         val cancelled = AtomicBoolean(false)
@@ -138,7 +140,13 @@ object DictationManager {
 
     fun isActive(): Boolean = activeFlag
 
-    fun start(context: Context, catalog: ModelCatalog, locale: LocaleSpec, listener: Listener) {
+    fun start(
+        context: Context,
+        catalog: ModelCatalog,
+        locale: LocaleSpec,
+        listener: Listener,
+        autoStopPauseMs: Long = 0L,
+    ) {
         val appContext = context.applicationContext
         clearIdleUnload()
 
@@ -148,7 +156,7 @@ object DictationManager {
             runCatching { old.audioRecord?.stop() }
         }
 
-        val run = Run(appContext, catalog, locale, listener)
+        val run = Run(appContext, catalog, locale, listener, autoStopPauseMs.coerceAtLeast(0L))
         currentRun = run
         visibleRun = run
         activeFlag = true
@@ -235,6 +243,8 @@ object DictationManager {
             val pcm = FloatArray(1600)
             var lastPreview = ""
             var readError = 0
+            var sawSpeech = false
+            var silenceMs = 0L
 
             while (!run.stopRequested.get() && !run.cancelled.get()) {
                 val read = try {
@@ -244,7 +254,12 @@ object DictationManager {
                     break
                 }
                 if (read > 0) {
-                    for (i in 0 until read) pcm[i] = shortBuffer[i] / 32768f
+                    var sumSquares = 0.0
+                    for (i in 0 until read) {
+                        val sample = shortBuffer[i] / 32768f
+                        pcm[i] = sample
+                        sumSquares += sample * sample
+                    }
                     val samples = if (read == pcm.size) pcm else pcm.copyOf(read)
                     val json = try {
                         TinyAsrNative.nativePush(localSession, samples)
@@ -257,6 +272,18 @@ object DictationManager {
                     if (preview != lastPreview) {
                         lastPreview = preview
                         postPartial(run, preview)
+                    }
+                    if (run.autoStopPauseMs > 0L) {
+                        val rms = sqrt(sumSquares / read)
+                        val chunkMs = read * 1000L / SAMPLE_RATE
+                        if (rms >= SPEECH_RMS_THRESHOLD) {
+                            sawSpeech = true
+                            silenceMs = 0L
+                        } else {
+                            silenceMs += chunkMs
+                            val limit = if (sawSpeech) run.autoStopPauseMs else maxOf(run.autoStopPauseMs * 2L, 6000L)
+                            if (silenceMs >= limit) run.stopRequested.set(true)
+                        }
                     }
                 } else if (read < 0) {
                     if (!run.stopRequested.get() && !run.cancelled.get()) readError = read
@@ -420,4 +447,5 @@ object DictationManager {
 
     private const val SAMPLE_RATE = 16_000
     private const val IDLE_UNLOAD_MS = 90_000L
+    private const val SPEECH_RMS_THRESHOLD = 0.012f
 }

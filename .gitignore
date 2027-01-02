@@ -32,6 +32,14 @@ android/*.jks
 android/**/*.keystore
 android/**/*.apk
 android/**/*.aab
+
+# Windows build outputs and local release packages
+windows/dist/
+windows/native/target/
+windows/release/
+windows/**/*.exe
+windows/**/*.dll
+windows/**/*.pdb
 __pycache__/
 *.pyc
 

@@ -10,8 +10,8 @@ Status as prepared in this workspace. “Owner” items need Play Console/FTP/ac
 - [x] `zipalign -c -P 16 -v 4` passes on release APK.
 - [x] Release AAB contains `base/lib/arm64-v8a/libsayfill_core.so` and `base/lib/x86_64/libsayfill_core.so`, `models.json`, third-party notices.
 - [x] Signed artifacts staged in `android/release/` with `SHA256SUMS.txt` (gitignored):
-  - `sayfill-keyboard-1.0.0.apk` (3,247,284 bytes) SHA-256 `1632b4aaf6899508e42e2f6141d8bd60974ead9cb50e2391567df4d050d26fb5`
-  - `sayfill-keyboard-1.0.0.aab` (1,993,025 bytes) SHA-256 `1aae88c3277213df8a0e490a300f7628405e2f3f1e410d37027d7cb1a1ab44aa`
+  - `sayfill-keyboard-1.0.0.apk` (3,247,284 bytes) SHA-256 `cbc91fa916227d06938c10d179598f1e8a1021510270f2b59d511a4e3deaf26b`
+  - `sayfill-keyboard-1.0.0.aab` (1,995,440 bytes) SHA-256 `a0dc1fb910b5d9e8aa50426840fbdebe6fa3e4b0b7bb9c0d5f5981ea2dae3dc6`
   - Recompute if any rebuild occurs: `Get-FileHash android\release\sayfill-keyboard-1.0.0.* -Algorithm SHA256`.
 - [x] Release APK installed and launched on Android 15 (API 35) x86_64 emulator; microphone permission, native lib load, setup statuses verified. Final signed APK also installed on physical Samsung Galaxy S23 Ultra (Android 17, arm64-v8a) for owner testing.
 - [x] English (`en-ru-uk`) and Spanish (`en-es-it-pt`) packs downloaded in release build through primary/fallback hosts; language switching and picker verified.

@@ -40,6 +40,21 @@ class Prefs(context: Context) {
             sp.edit().putString("theme_mode", normalized).apply()
         }
 
+    /** Automatically finish dictation after the speaker pauses for a few seconds. */
+    var autoStopEnabled: Boolean
+        get() = sp.getBoolean("auto_stop_enabled", true)
+        set(value) {
+            sp.edit().putBoolean("auto_stop_enabled", value).apply()
+        }
+
+    var autoStopSeconds: Int
+        get() = sp.getInt("auto_stop_seconds", 3).coerceIn(2, 5)
+        set(value) {
+            sp.edit().putInt("auto_stop_seconds", value.coerceIn(2, 5)).apply()
+        }
+
+    fun autoStopPauseMs(): Long = if (autoStopEnabled) autoStopSeconds * 1000L else 0L
+
     companion object {
         const val KEYBOARD_MODE_VOICE = "voice"
         const val KEYBOARD_MODE_QWERTY = "qwerty"

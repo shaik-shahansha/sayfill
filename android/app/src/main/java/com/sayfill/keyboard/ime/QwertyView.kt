@@ -119,6 +119,14 @@ class QwertyView(context: Context) : View(context) {
         rebuildKeys()
     }
 
+    /** Auto-capitalize the first letter of a field or sentence; manual Shift still overrides it. */
+    fun setAutoCaps(enabled: Boolean) {
+        if (shiftOn == enabled) return
+        shiftOn = enabled
+        rebuildKeys()
+        invalidate()
+    }
+
     fun setDarkTheme(enabled: Boolean) {
         if (darkTheme == enabled) return
         darkTheme = enabled
@@ -438,7 +446,14 @@ class QwertyView(context: Context) : View(context) {
         val word = decoder.decode(normalized, centers)
         if (word != null) {
             haptic()
-            listener?.onSwipeWord(word)
+            var out = word
+            if (shiftOn && out.isNotEmpty()) {
+                out = out.substring(0, 1).uppercase() + out.substring(1)
+                shiftOn = false
+                rebuildKeys()
+                invalidate()
+            }
+            listener?.onSwipeWord(out)
         }
     }
 

@@ -14,6 +14,8 @@ By [Shahansha Shaik](https://shahansha.com) · [LinkedIn](https://www.linkedin.c
 
 **Android app (testing build):** [Sayfill Keyboard](https://sayfill.com/mobile.html) is a free, private, offline voice keyboard for Android in 75+ languages with a built-in QWERTY + swipe panel, light/dark themes and a four-tab companion app (General/Dictate/Languages/Notes) — on-device TinyASR, no account/ads/recordings, optional text-only local notes. [Download testing APK](https://github.com/shaik-shahansha/sayfill/releases/download/android-v1.0.0/sayfill-keyboard-1.0.0.apk) · [Android page](https://sayfill.com/mobile.html) · [Build/architecture](android/README.md) · [Play Store release kit](store/android/README.md) · [Privacy policy](https://sayfill.com/privacy.html).
 
+**Windows app (portable testing build):** [Sayfill for Windows](https://sayfill.com/windows.html) brings local voice typing to any focused standard text field in apps and browsers on Windows 10/11 (64-bit) in 75+ languages. It adds a compact floating microphone bar, a global start/stop shortcut (default `Ctrl+Alt+Space`), auto-stop after a pause (2/3/5 seconds), a four-tab app (General/Dictate/Languages/Notes) and optional text-only local notes — on-device TinyASR, no account/ads/recordings, offline after one language pack download. The portable ZIP has no installer, no admin rights, no registry startup entries and no shortcuts; a signed Microsoft Store submission is planned for the future. [Download portable ZIP](https://github.com/shaik-shahansha/sayfill/releases/download/windows-v1.0.0/Sayfill-Windows-1.0.0.zip) · [Windows page](https://sayfill.com/windows.html) · [Build/architecture](windows/README.md) · [Release notes](windows/RELEASE-NOTES.md).
+
 ## Install
 
 ### CDN (recommended)

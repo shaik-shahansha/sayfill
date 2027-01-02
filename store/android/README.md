@@ -39,8 +39,8 @@ Related files outside this folder:
 
 - Package: `com.sayfill.keyboard` · version 1.0.0 (code 1) · minSdk 26 (Android 8.0) · target 36
 - Artifacts:
-  - APK `1632b4aaf6899508e42e2f6141d8bd60974ead9cb50e2391567df4d050d26fb5` (3,247,284 bytes)
-  - AAB `1aae88c3277213df8a0e490a300f7628405e2f3f1e410d37027d7cb1a1ab44aa` (1,993,025 bytes)
+  - APK `cbc91fa916227d06938c10d179598f1e8a1021510270f2b59d511a4e3deaf26b` (3,247,284 bytes)
+  - AAB `a0dc1fb910b5d9e8aa50426840fbdebe6fa3e4b0b7bb9c0d5f5981ea2dae3dc6` (1,995,440 bytes)
 - Signing cert SHA-256: `b39ec194ec8d50954a511a0da8f3e45b0916049af78311c58b7c9f307ac306c4` (RSA 4096, PKCS12 upload key)
 - 16 KB page support: ELF LOAD alignment `0x4000`; `zipalign -P 16` passes.
 - Privacy policy URL for Play: `https://sayfill.com/privacy.html`

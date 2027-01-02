@@ -19,7 +19,8 @@ Sayfill Keyboard v1.0.0 is the first Android release: a voice-first keyboard (IM
 - **Offline after one download:** ~3.2 MB app; download a 30–40 MB language pack once over HTTPS (Hugging Face with GitHub raw mirror fallback), then dictate in airplane mode. Downloads run in the background with throttled progress so the app stays responsive.
 - **Private by design:** audio is processed in memory by TinyASR and discarded when dictation stops. No audio files, no cloud, no Sayfill server, no account, no trackers.
 - **Native tabbed companion app:** General (setup checklist + explicit Set Sayfill as default keyboard step, layout setting), Dictate (test pad with Share / Save note / Clear), Languages (search, sizes, background download, storage), and Notes (auto-save off by default, Share / Copy / Delete, Share all / Clear all).
-- **Reliable keyboard controls:** immediate Backspace with hold-to-repeat, direct Select all (then Backspace clears the selection), Undo, Space and Enter; header Share shares the last successful non-sensitive dictation.
+- **Reliable keyboard controls:** immediate Backspace with hold-to-repeat, direct Select all (then Backspace clears the selection), Undo, Space and Enter; QWERTY auto-capitalizes the first letter of a field/sentence; header Share shares the last successful non-sensitive dictation.
+- **Auto-stop after pause:** on by default (3 seconds of silence, choose 2 / 3 / 5 seconds in General → Auto-stop after pause, or turn it off). The transcript is kept and inserted as usual — handy when using the floating mic or the voice panel without reaching for Stop.
 - **Optional local notes — off by default:** text-only transcripts in private app storage (max 200), no audio, no upload, backup disabled. Share individual notes or all notes via the Android share sheet.
 - **Release quality:** Android 8.0+ (minSdk 26, targetSdk 36), arm64-v8a + x86_64, 16 KB page aligned, zipaligned, signed with RSA 4096 upload key. Only `RECORD_AUDIO` and `INTERNET` permissions.
 
@@ -27,14 +28,14 @@ Sayfill Keyboard v1.0.0 is the first Android release: a voice-first keyboard (IM
 
 | Artifact | Size | SHA-256 |
 |---|---:|---|
-| `sayfill-keyboard-1.0.0.apk` | 3,247,284 bytes | `1632b4aaf6899508e42e2f6141d8bd60974ead9cb50e2391567df4d050d26fb5` |
-| `sayfill-keyboard-1.0.0.aab` | 1,993,025 bytes | `1aae88c3277213df8a0e490a300f7628405e2f3f1e410d37027d7cb1a1ab44aa` |
+| `sayfill-keyboard-1.0.0.apk` | 3,247,284 bytes | `cbc91fa916227d06938c10d179598f1e8a1021510270f2b59d511a4e3deaf26b` |
+| `sayfill-keyboard-1.0.0.aab` | 1,995,440 bytes | `a0dc1fb910b5d9e8aa50426840fbdebe6fa3e4b0b7bb9c0d5f5981ea2dae3dc6` |
 
 Verify after download:
 
 ```powershell
 Get-FileHash sayfill-keyboard-1.0.0.apk -Algorithm SHA256
-# expected: 1632B4AAF6899508E42E2F6141D8BD60974EAD9CB50E2391567DF4D050D26FB5
+# expected: CBC91FA916227D06938C10D179598F1E8A1021510270F2B59D511A4E3DEAF26B
 ```
 
 > The APK is signed with the project's local upload key (`CN=Sayfill Keyboard`, RSA 4096, cert SHA-256 `b39ec194ec8d50954a511a0da8f3e45b0916049af78311c58b7c9f307ac306c4`). If you install from this APK and later move to Google Play, Play App Signing may use a different signing certificate, so Android may require uninstalling first. Back up your notes before switching.
@@ -46,7 +47,7 @@ Get-FileHash sayfill-keyboard-1.0.0.apk -Algorithm SHA256
 3. On **General**, tap **Enable** for Enable Sayfill Keyboard, then **Choose** for Set Sayfill as default keyboard and pick **Sayfill Keyboard**.
 4. Open the **Languages** tab and download your language pack (Spanish is ~34 MB; related languages share a pack). Downloads continue while you browse tabs.
 5. On the **Dictate** tab, tap **Start speaking** to test first (Share / Save note / Clear are right there), then use any app with Sayfill Keyboard.
-6. To type by hand, tap the keyboard icon in the voice header to open built-in QWERTY; swipe or tap, use the small mic for inline dictation, and tap **Voice** to return. The keyboard reopens in whichever panel you used last, even after sending a message. In **General → Keyboard layout** you can make QWERTY + swipe or Voice the default opening panel. **General → Theme** sets System/Light/Dark, and the half-circle theme toggle in the keyboard header flips light/dark instantly.
+6. To type by hand, tap the keyboard icon in the voice header to open built-in QWERTY; swipe or tap, use the small mic for inline dictation, and tap **Voice** to return. QWERTY auto-capitalizes the first letter of a field or sentence. The keyboard reopens in whichever panel you used last, even after sending a message. In **General → Keyboard layout** you can make QWERTY + swipe or Voice the default opening panel. **General → Theme** sets System/Light/Dark, and the half-circle theme toggle in the keyboard header flips light/dark instantly. **General → Auto-stop after pause** stops listening automatically after 2/3/5 seconds of silence (on by default, 3 seconds).
 
 For Play Internal testing install `sayfill-keyboard-1.0.0.aab` through Play Console instead.
 
