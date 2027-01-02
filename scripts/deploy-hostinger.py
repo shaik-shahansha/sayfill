@@ -21,6 +21,7 @@ PAGES = {
     "roadmap.html": "https://sayfill.com/roadmap.html",
     "mobile.html": "https://sayfill.com/mobile.html",
     "windows.html": "https://sayfill.com/windows.html",
+    "chrome-extension.html": "https://sayfill.com/chrome-extension.html",
     "privacy.html": "https://sayfill.com/privacy.html",
     "terms.html": "https://sayfill.com/terms.html",
     "ai-disclaimer.html": "https://sayfill.com/ai-disclaimer.html",
@@ -30,6 +31,7 @@ PAGES = {
 PAGE_OG_IMAGES = {
     "mobile.html": "https://sayfill.com/assets/og-mobile.jpg?v=2",
     "windows.html": "https://sayfill.com/assets/og-windows.jpg?v=1",
+    "chrome-extension.html": "https://sayfill.com/assets/og-chrome-extension.jpg?v=1",
 }
 
 SITE_FILES = [
@@ -40,6 +42,7 @@ SITE_FILES = [
     "roadmap.html",
     "mobile.html",
     "windows.html",
+    "chrome-extension.html",
     "privacy.html",
     "terms.html",
     "ai-disclaimer.html",
@@ -55,6 +58,10 @@ SITE_FILES = [
     "assets/apple-touch-icon.png",
     "assets/og-mobile.jpg",
     "assets/og-windows.jpg",
+    "assets/og-chrome-extension.jpg",
+    "assets/sayfill-chrome-demo.jpg",
+    "assets/sayfill-chrome-home.jpg",
+    "assets/sayfill-chrome-popup.jpg",
     "assets/shahansha.jpg",
     "assets/sayfill-windows-general.png",
     "assets/sayfill-windows-dictate.png",

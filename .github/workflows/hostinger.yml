@@ -11,6 +11,7 @@ on:
       - "roadmap.html"
       - "mobile.html"
       - "windows.html"
+      - "chrome-extension.html"
       - "privacy.html"
       - "terms.html"
       - "ai-disclaimer.html"
@@ -85,6 +86,8 @@ jobs:
           check_page "https://sayfill.com/roadmap.html" '<link rel="canonical" href="https://sayfill.com/roadmap.html">' /tmp/sayfill-roadmap.html
           check_page "https://sayfill.com/mobile.html" '<link rel="canonical" href="https://sayfill.com/mobile.html">' /tmp/sayfill-mobile.html
           check_page "https://sayfill.com/windows.html" '<link rel="canonical" href="https://sayfill.com/windows.html">' /tmp/sayfill-windows.html
+          check_page "https://sayfill.com/chrome-extension.html" '<link rel="canonical" href="https://sayfill.com/chrome-extension.html">' /tmp/sayfill-chrome-extension.html
+          grep -qF 'https://chromewebstore.google.com/detail/sayfill-%E2%80%94-voice-form-fill/mollemplabcjapbdkloemlkkhnbdfgdm' /tmp/sayfill-chrome-extension.html
           check_page "https://sayfill.com/privacy.html" '<link rel="canonical" href="https://sayfill.com/privacy.html">' /tmp/sayfill-privacy.html
           check_page "https://sayfill.com/terms.html" '<link rel="canonical" href="https://sayfill.com/terms.html">' /tmp/sayfill-terms.html
           check_page "https://sayfill.com/ai-disclaimer.html" '<link rel="canonical" href="https://sayfill.com/ai-disclaimer.html">' /tmp/sayfill-ai.html
@@ -98,6 +101,10 @@ jobs:
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-image.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-mobile.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-windows.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/og-chrome-extension.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-demo.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-home.jpg
+          curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-chrome-popup.jpg
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-windows-general.png
           curl "${curl_retry[@]}" -o /dev/null https://sayfill.com/assets/sayfill-windows-floating.png
 

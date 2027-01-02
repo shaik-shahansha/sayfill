@@ -124,7 +124,7 @@ Text, search, email, telephone and URL inputs, textareas, and simple `contentedi
 
 ## Chrome extension
 
-A Manifest V3 Chrome extension adds Sayfill to every text field on every website with no code changes. Its popup controls enable/disable, per-site pause/resume, speech engine (browser, TinyASR offline or Auto), fill mode, field types to enable, an optional per-site CSS selector, language picker visibility and languages. It is not yet published on the Chrome Web Store (review pending); the source is in [`extension/`](extension) and installation instructions are in the [extension docs](https://sayfill.com/docs.html#extension). Whole-form `form` mode is currently available through the script tag and [Playground](https://sayfill.com/playground.html).
+A Manifest V3 Chrome extension adds Sayfill to every text field on every website with no code changes. Its popup controls enable/disable, per-site pause/resume, speech engine (browser, TinyASR offline or Auto), fill mode, field types to enable, an optional per-site CSS selector, language picker visibility and languages. It is approved and live on the [Chrome Web Store](https://chromewebstore.google.com/detail/sayfill-%E2%80%94-voice-form-fill/mollemplabcjapbdkloemlkkhnbdfgdm); see the [Chrome extension page](https://sayfill.com/chrome-extension.html) for screenshots and FAQ. The source is in [`extension/`](extension) and installation instructions are in the [extension docs](https://sayfill.com/docs.html#extension). Whole-form `form` mode is currently available through the script tag and [Playground](https://sayfill.com/playground.html).
 
 ## Privacy and limitations
 
